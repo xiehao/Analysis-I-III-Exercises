@@ -1,0 +1,245 @@
+\chapter{基础}
+\label{chp:foundations}
+
+\section{数理逻辑基础}
+\label{sec:foundations-of-logics}
+
+\problem{1-1-1}{辛普森一家}
+
+\begin{proof}
+	对Homer、Marggie、Bart、Marge、Lisa等5人，令：
+	\begin{align*}
+		A & :=\text{Homer出席}   \\
+		B & :=\text{Marggie出席} \\
+		C & :=\text{Bart出席}    \\
+		D & :=\text{Marge出席}   \\
+		E & :=\text{Lisa出席}
+	\end{align*}
+	则已知条件可转换为：
+	\begin{align}
+		 & A \Rightarrow D \label{eq:1-1}                        \\
+		 & B \lor E \label{eq:1-2}                               \\
+		 & (D \land\lnot C) \lor (\lnot D \land C)\label{eq:1-3} \\
+		 & (C \land E) \lor \lnot(C \lor E) \label{eq:1-4}       \\
+		 & B \Rightarrow E \label{eq:1-5}                        \\
+		 & B \Rightarrow A \label{eq:1-6}
+	\end{align}
+	假设\(B\)为真，则分别由\eqref{eq:1-5}与\eqref{eq:1-6}出发，有
+	\[
+		\begin{cases}
+			B\Rightarrow E\Rightarrow C \\
+			B\Rightarrow A\Rightarrow D\Rightarrow \lnot C
+		\end{cases}
+	\]
+	矛盾，故\(B\)为假，则分别由
+	\eqref{eq:1-2}、\eqref{eq:1-4}、\eqref{eq:1-3}、\eqref{eq:1-1}：
+	\[
+		\lnot B\Rightarrow E\Rightarrow C\Rightarrow\lnot D\Rightarrow\lnot A
+	\]
+	综上，\(C\)与\(E\)为真，其余为假，即只有Bart与Lisa出席。
+\end{proof}
+
+\problem{1-1-2}{德古拉伯爵的书}
+
+\begin{proof}
+	令\(N\)为书数目，\(n_k\geq0\)为第\(k\)本书的字数，其中
+	\(k\in\{1,2,\dots,N\}\)，由\(\forall i,j\in\{1,2,\dots,N\}:n_{i}\neq
+	n_{j}\)，且\(\sum_{k=1}^{N}n_{k}<N\)，不妨设\(n_{1}<n_{2}<\cdots<n_{N}\)，则
+	\begin{align*}
+		         & \forall k\in\{1,2,\dots,N\}:n_k\leq1                  \\
+		\implies & (N=1\land n_{1}=0)\lor(N=2\land n_{1}=0\land n_{2}=1) \\
+		\implies & \exists k\in\{1,2,\dots,N\}:n_{k}=0
+	\end{align*}
+	即：定有一本无字书。
+\end{proof}
+
+\section{集合}
+\label{sec:sets}
+
+\problem{1-2-1}{包含的传递性}
+
+\begin{proof}
+	由定义：
+	\begin{align*}
+		         & (X\subseteq Y)\iff\forall x\in X: x\in Y \\
+		         & (Y\subseteq Z)\iff\forall x\in Y: x\in Z \\
+		\implies & \forall x\in X: x\in Z\iff(X\subseteq Z)
+	\end{align*}
+\end{proof}
+
+\problem{1-2-2}{命题2.4}
+
+\begin{proof}
+	由定义：
+	\begin{enumerate}[label=(\roman{*})]
+		\item \emph{交换律}：
+		      \begin{align*}
+			               & \forall x\in X\cup Y \Rightarrow (x\in X \lor x\in Y) \\
+			               & x\in X\Rightarrow x\in(Y\cup X)                       \\
+			               & x\in Y\Rightarrow x\in(Y\cup X)                       \\
+			      \implies & x\in(Y\cup X)\Rightarrow(X\cup Y)\subseteq(Y\cup X)
+		      \end{align*}
+		      同理，\((Y\cup X)\subseteq(X\cup Y)\)，故：
+		      \begin{equation}
+			      (X\cup Y)=(Y\cup X)
+		      \end{equation}
+		\item \emph{结合律}：
+		\item \emph{分配率}：
+		\item \emph{包含性质}：
+		      \begin{itemize}
+			      \item 先证\(X\subseteq Y\iff X\cup Y=Y\)：
+			            \begin{itemize}
+				            \item \(\Rightarrow\)：若\(\forall x\in X:x\in Y\)，
+				                  则：
+				                  \begin{align*}
+					                  x\in X\cup Y\Rightarrow x\in X\lor x\in Y\Rightarrow x\in Y
+				                  \end{align*}
+				                  即\(X\cup Y\subseteq Y\)；另，显然\(Y\subseteq
+				                  X\cup Y\)。故\(X\cup Y=Y\)。
+				            \item \(\Leftarrow\)：显然\(X\subseteq X\cup Y\)，若
+				                  \(X\cup Y=Y\)，则\(X\subseteq Y\)。
+			            \end{itemize}
+			      \item 再证\(X\subseteq Y\iff X\cap Y=X\)：
+			            \begin{itemize}
+				            \item \(\Rightarrow\)：若\(\forall x\in X:x\in Y\)，
+				                  则：
+				                  \begin{align*}
+					                  x\in X\cap Y\Rightarrow(x\in X\land x\in Y)\Rightarrow x\in X
+				                  \end{align*}
+				                  即\(X\cap Y\subseteq X\)；另，
+				                  \begin{align*}
+					                  x\in X\Rightarrow x\in Y\Rightarrow(x\in X\land x\in Y)\Rightarrow x\in(X\cap Y)
+				                  \end{align*}
+				                  即\(Y\subseteq X\cap Y\)；综上，\(X\cap Y=X\)。
+				            \item \(\Leftarrow\)：显然\(X\cap Y\subseteq Y\)，若
+				                  \(X\cap Y=X\)，则\(X\subseteq Y\)。
+			            \end{itemize}
+			      \item 综上，
+			            \begin{align}
+				            X\subseteq Y\iff X\cup Y=Y\iff X\cap Y=X
+			            \end{align}
+		      \end{itemize}
+	\end{enumerate}
+\end{proof}
+
+\problem{1-2-3}{命题2.7}
+
+\begin{proof}
+
+\end{proof}
+
+\problem{1-2-4}{笛卡尔积一般无交换律}
+
+\begin{proof}
+	分两部分：
+	\begin{itemize}
+		\item \(\Leftarrow\)：显然
+		      \begin{align*}
+			      X=Y\Rightarrow X\times Y=X\times X=Y\times X
+		      \end{align*}
+		\item \(\Rightarrow\)：假设\(X\neq Y\)，不妨设\(\exists x\in X:x\notin
+		      Y\)，则：
+		      \begin{align*}
+			      \forall y\in Y:(x,y)\in X\times Y=Y\times X\Rightarrow x\in Y
+		      \end{align*}
+		      矛盾。
+	\end{itemize}
+	综上，
+	\begin{align}
+		X\times Y=Y\times X\iff X=Y
+	\end{align}
+\end{proof}
+
+\problem{1-2-5}{补集性质}
+
+\begin{proof}
+	由定义：
+	\begin{enumerate}[label=(\alph{*})]
+		\item \((A^{c})^{c}=A\)
+		\item \(A\cap A^{c}=\emptyset\)
+		\item \(A\cup A^{c}=X\)
+		\item \((A^{c}\cup B)\cap(A\cap B^{c})=(A\cap B^{c})^{c}\cap(A\cap
+		      B^{c})=\emptyset\)
+		\item \((A^{c}\cap B)\cup(A\cap B^{c})=(A\cap B^{c})^{c}\cup(A\cap
+		      B^{c})=X\)
+		\item \((A^{c}\cup B^{c})\cap(A\cup B)=(A^{c}\cap(A\cup
+		      B))\cup(B^{c}\cap(A\cup B))=(B\setminus A)\cup(A\setminus B)\)
+		\item \((A^{c}\cup B^{c})\cap(A\cap B)=(A\cap B)^{c}\cap(A\cap
+		      B)=\emptyset\)
+	\end{enumerate}
+\end{proof}
+
+\problem{1-2-6}{集合族性质}
+
+\begin{proof}
+	由定义：
+	\begin{itemize}
+		\item 先证\(\bigcup_{A\in\mathcal{P}(X)}A=X\)：
+		      \begin{itemize}
+			      \item \(\subseteq\)：
+			            \begin{align*}
+				                     & \forall x\in\bigcup_{A\in\mathcal{P}(X)}A\iff \exists A_{x}\subseteq X:x\in A_{x}\Rightarrow x\in X \\
+				            \implies & \bigcup_{A\in\mathcal{P}(X)}A\subseteq X
+			            \end{align*}
+			      \item \(\supseteq\)：\(\forall x\in X\)，构造\(A_{x}:=\{x\}\)，
+			            则
+			            \begin{align*}
+				                     & A_{x}\subseteq X\land A_{x}\in\mathcal{P}(X)\Rightarrow x\in\bigcup_{A\in\mathcal{P}(X)}A \\
+				            \implies & X\subseteq\bigcup_{A\in\mathcal{P}(X)}A
+			            \end{align*}
+		      \end{itemize}
+		\item 再证\(\bigcap_{A\in\mathcal{P}(X)}A=\emptyset\)：假设\(\exists
+		      x\in\bigcap_{A\in\mathcal{P}(X)}A\)，则\(\forall
+		      A\in\mathcal{P}(X):x\in A\)；但
+		      \(\emptyset\subseteq\mathcal{P}(X)\Rightarrow x\in\emptyset\)，矛
+		      盾。
+	\end{itemize}
+\end{proof}
+
+\problem{1-2-7}{子集叉积性质}
+
+\begin{proof}
+	由定义：
+	\begin{enumerate}[label=(\alph{*})]
+		\item ；
+		\item ；
+		\item ；
+		\item
+	\end{enumerate}
+\end{proof}
+
+\problem{1-2-8}{集合族叉积性质}
+
+\begin{proof}
+
+\end{proof}
+
+\section{函数}
+\label{sec:functions}
+
+\section{关系与运算}
+\label{sec:relations-and-operations}
+
+\section{自然数}
+\label{sec:the-natural-numbers}
+
+\section{可数性}
+\label{sec:countability}
+
+\section{群与同态}
+\label{sec:groups-and-homomorphism}
+
+\section{环、域与多项式}
+\label{sec:rings-fields-and-polynomials}
+
+\section{有理数}
+\label{sec:the-rational-numbers}
+
+\section{实数}
+\label{sec:the-real-numbers}
+
+\section{复数}
+\label{sec:the-complex-numbers}
+
+\section{向量空间、仿射空间与代数}
+\label{sec:vector-spaces-affine-spaces-and-algebras}
