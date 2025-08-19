@@ -449,23 +449,24 @@
 					                  \left(\bigcap\nolimits_{\alpha\in\mathsf{A}_{n}}A_{\alpha}\right)^{c}=\bigcup\nolimits_{\alpha\in\mathsf{A}_{n}}A_{\alpha}^{c}
 				                  \end{align*}
 				                  则当\(n_{a}=n+1\)时，有\sidenote{此处需用到两
-					                  个集合的德摩根法则，证明如下：若
-					                  \(A\subseteq X\)且\(B\subseteq X\)，则由定
-					                  义，
-					                  \begin{align*}
-						                    & (A\cap B)^{c}                                                       \\
-						                  = & X\setminus(A\cap B)                                                 \\
-						                  = & \{x\in X;(x\in X)\land(x\notin(A\cap B))\}                          \\
-						                  = & \{x\in X;(x\in X)\land\lnot(x\in(A\cap B))\}                        \\
-						                  = & \{x\in X;(x\in X)\land\lnot((x\in A)\land(x\in B))\}                \\
-						                  = & \{x\in X;(x\in X)\land(\lnot(x\in A)\lor\lnot(x\in B))\}            \\
-						                  = & \{x\in X;(x\in X)\land((x\notin A)\lor(x\notin B))\}                \\
-						                  = & \{x\in X;((x\in X)\land(x\notin A))\lor((x\in X)\land(x\notin B))\} \\
-						                  = & \{x\in X;(x\in X)\land(x\notin A)\}                                 \\
-						                    & \cup\{x\in X;(x\in X)\land(x\notin B)\}                             \\
-						                  = & (X\setminus A)\cup(X\setminus B)                                    \\
-						                  = & A^{c}\cup B^{c}
-					                  \end{align*}
+					                  个集合的德摩根法则：
+					                  \begin{proof}
+						                  若\(A\subseteq X\)且\(B\subseteq X\)，
+						                  则由定义，
+						                  \begin{align*}
+							                    & (A\cap B)^{c}                                \\
+							                  = & X\setminus(A\cap B)                          \\
+							                  = & \{x\in X;x\notin(A\cap B)\}                  \\
+							                  = & \{x\in X;\lnot(x\in(A\cap B))\}              \\
+							                  = & \{x\in X;\lnot((x\in A)\land(x\in B))\}      \\
+							                  = & \{x\in X;\lnot(x\in A)\lor\lnot(x\in B)\}    \\
+							                  = & \{x\in X;((x\notin A)\lor(x\notin B))\}      \\
+							                  = & \{x\in X;(x\notin A)\lor(x\notin B)\}        \\
+							                  = & \{x\in X;x\notin A\}\cup\{x\in X;x\notin B\} \\
+							                  = & (X\setminus A)\cup(X\setminus B)             \\
+							                  = & A^{c}\cup B^{c}
+						                  \end{align*}
+					                  \end{proof}
 				                  }
 				                  \begin{align*}
 					                    & \left(\bigcap\nolimits_{\alpha\in\mathsf{A}_{n+1}}A_{\alpha}\right)^{c}                                 \\
@@ -517,19 +518,61 @@
 \problem{1-2-5}{补集性质}
 
 \begin{proof}
-	由定义：
+	\(\)
 	\begin{enumerate}[label=(\alph{*})]
-		\item \((A^{c})^{c}=A\)
-		\item \(A\cap A^{c}=\emptyset\)
-		\item \(A\cup A^{c}=X\)
-		\item \((A^{c}\cup B)\cap(A\cap B^{c})=(A\cap B^{c})^{c}\cap(A\cap
-		      B^{c})=\emptyset\)
-		\item \((A^{c}\cap B)\cup(A\cap B^{c})=(A\cap B^{c})^{c}\cup(A\cap
-		      B^{c})=X\)
-		\item \((A^{c}\cup B^{c})\cap(A\cup B)=(A^{c}\cap(A\cup
-		      B))\cup(B^{c}\cap(A\cup B))=(B\setminus A)\cup(A\setminus B)\)
-		\item \((A^{c}\cup B^{c})\cap(A\cap B)=(A\cap B)^{c}\cap(A\cap
-		      B)=\emptyset\)
+		\item 由定义：
+		      \begin{align*}
+			        & (A^{c})^{c}                                       \\
+			      = & X\setminus(X\setminus A)                          \\
+			      = & \{x\in X;x\notin(X\setminus A)\}                  \\
+			      = & \{x\in X;\lnot(x\in(X\setminus A))\}              \\
+			      = & \{x\in X;\lnot(x\in X\land\lnot(x\in A)))\}       \\
+			      = & \{x\in X;\lnot(x\in X)\lor\lnot(\lnot(x\in A)))\} \\
+			      = & \{x\in X;\lnot(\lnot(x\in A)))\}                  \\
+			      = & \{x\in X;x\in A\}                                 \\
+			      = & A
+		      \end{align*}
+		\item 由定义：
+		      \begin{align*}
+			        & A\cap A^{c}                               \\
+			      = & \{x\in X;x\in A\}\cap\{x\in X;x\notin A\} \\
+			      = & \{x\in X;x\in A\land x\notin A\}          \\
+			      = & \emptyset
+		      \end{align*}
+		\item 由德摩根法则\eqref{eq:1-19}：
+		      \begin{align*}
+			        & A\cup A^{c}                \\
+			      = & (A^{c}\cap(A^{c})^{c})^{c} \\
+			      = & (A^{c}\cap A)^{c}          \\
+			      = & (A\cap A^{c})^{c}          \\
+			      = & \emptyset^{c}              \\
+			      = & X
+		      \end{align*}
+		\item 由德摩根法则\eqref{eq:1-19}：
+		      \begin{align*}
+			        & (A^{c}\cup B)\cap(A\cap B^{c})     \\
+			      = & (A\cap B^{c})^{c}\cap(A\cap B^{c}) \\
+			      = & \emptyset
+		      \end{align*}
+		\item 由德摩根法则\eqref{eq:1-19}：
+		      \begin{align*}
+			        & (A^{c}\cup B)\cup(A\cap B^{c})     \\
+			      = & (A\cap B^{c})^{c}\cup(A\cap B^{c}) \\
+			      = & X
+		      \end{align*}
+		\item 由分配率\eqref{eq:1-18}：
+		      \begin{align*}
+			        & (A^{c}\cup B^{c})\cap(A\cup B)                                   \\
+			      = & (A^{c}\cap A)\cup(A^{c}\cap B)\cup(B^{c}\cap A)\cup(B^{c}\cap B) \\
+			      = & (A^{c}\cap B)\cup(B^{c}\cap A)                                   \\
+			      = & (B\setminus A)\cup(A\setminus B)
+		      \end{align*}
+		\item 由德摩根法则\eqref{eq:1-19}：
+		      \begin{align*}
+			        & (A^{c}\cup B^{c})\cap(A\cap B) \\
+			      = & (A\cap B)^{c}\cap(A\cap B)     \\
+			      = & \emptyset
+		      \end{align*}
 	\end{enumerate}
 \end{proof}
 
