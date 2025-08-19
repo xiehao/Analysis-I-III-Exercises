@@ -248,7 +248,7 @@
 			            \end{itemize}
 			            故
 			            \begin{align}
-				            (X\cap(Y\cup Z))=((X\cap Y)\cup(X\cap Z)) \label{eq:1-13}
+				            X\cap(Y\cup Z)=(X\cap Y)\cup(X\cap Z) \label{eq:1-13}
 			            \end{align}
 		      \end{itemize}
 		\item \emph{包含性质}：
@@ -326,7 +326,165 @@
 \problem{1-2-3}{命题2.7}
 
 \begin{proof}
-
+	不妨令\(\mathsf{A}\)与\(\mathsf{B}\)中的元素个数分别为\(n_{a}\)与\(n_{b}\)，
+	且\(n_{a},n_{b}\in\mathbb{N}\)；此外，为简化符号，令
+	\(\mathsf{A}_{n}:=\{\alpha_{1},\dots,\alpha_{n}\}\)且
+	\(\mathsf{B}_{n}:=\{\beta_{1},\dots,\beta_{n}\}\)：
+	\begin{enumerate}[label=(\alph{*})]
+		\item \emph{结合律}：
+		      \begin{itemize}
+			      \item 先证交集：对\(n_{a}\)进行归纳，
+			            \begin{itemize}
+				            \item 当\(n_{a}=1\)时，对\(n_{b}\)进行归纳：
+				                  \begin{itemize}
+					                  \item 当\(n_{b}=1\)时显然成立，即
+					                        \begin{align*}
+						                        A_{\alpha_{1}}\cap B_{\beta_{1}}=\bigcap\nolimits_{(\alpha,\beta)\in\{\alpha_{1}\}\times\{\beta_{1}\}}A_{\alpha}\cap B_{\beta}
+					                        \end{align*}
+					                  \item 若当\(n_{b}\leq n\)时成立，即
+					                        \begin{align*}
+						                        A_{\alpha_{1}}\cap\left(\bigcap\nolimits_{\beta\in\mathsf{B}_{n}}B_{\beta}\right)=\bigcap\nolimits_{(\alpha,\beta)\in\{\alpha_{1}\}\times\mathsf{B}_{n}}A_{\alpha}\cap B_{\beta}
+					                        \end{align*}
+					                        则当\(n_{a}=n+1\)时，由交集的交换律
+					                        \eqref{eq:1-9}与结合律
+					                        \eqref{eq:1-11}，
+					                        \begin{align*}
+						                          & A_{\alpha_{1}}\cap\left(\bigcap\nolimits_{\beta\in\mathsf{B}_{n+1}}B_{\beta}\right)                                                                 \\
+						                        = & (A_{\alpha_{1}}\cap A_{\alpha_{1}})\cap\left(\left(\bigcap\nolimits_{\beta\in\mathsf{B}_{n}}B_{\beta}\right)\cap B_{\beta_{n+1}}\right)             \\
+						                        = & \left(A_{\alpha_{1}}\cap\left(\bigcap\nolimits_{\beta\in\mathsf{B}_{n}}B_{\beta}\right)\right)\cap(A_{\alpha_{1}}\cap B_{\beta_{n+1}})              \\
+						                        = & \left(\bigcap\nolimits_{(\alpha,\beta)\in\{\alpha_{1}\}\times\mathsf{B}_{n}}A_{\alpha}\cap B_{\beta}\right)\cap(A_{\alpha_{1}}\cap B_{\beta_{n+1}}) \\
+						                        = & \bigcap\nolimits_{(\alpha,\beta)\in\{\alpha_{1}\}\times\mathsf{B}_{n+1}}A_{\alpha}\cap B_{\beta}
+					                        \end{align*}
+				                  \end{itemize}
+				                  于是，
+				                  \begin{align*}
+					                  A_{\alpha_{1}}\cap\left(\bigcap\nolimits_{\beta\in\mathsf{B}}B_{\beta}\right)=\bigcap\nolimits_{(\alpha,\beta)\in\{\alpha_{1}\}\times\mathsf{B}}A_{\alpha}\cap B_{\beta}
+				                  \end{align*}
+				            \item 若当\(n_{a}\leq n\)时成立，即
+				                  \begin{align*}
+					                  \left(\bigcap\nolimits_{\alpha\in\mathsf{A}_{n}}A_{\alpha}\right)\cap\left(\bigcap\nolimits_{\beta\in\mathsf{B}}B_{\beta}\right)=\bigcap\nolimits_{(\alpha,\beta)\in\mathsf{A}_{n}\times\mathsf{B}}A_{\alpha}\cap B_{\beta}
+				                  \end{align*}
+				                  则当\(n_{a}=n+1\)时，同理有
+				                  \begin{align*}
+					                    & \left(\bigcap\nolimits_{\alpha\in\mathsf{A}_{n+1}}A_{\alpha}\right)\cap\left(\bigcap\nolimits_{\beta\in\mathsf{B}}B_{\beta}\right)                                                                \\
+					                  = & \left(\left(\bigcap\nolimits_{\alpha\in\mathsf{A}_{n}}A_{\alpha}\right)\cap A_{\alpha_{n+1}}\right)\cap\left(\left(\bigcap\nolimits_{\beta\in\mathsf{B}}B_{\beta}\right)\cap B_{\beta_{1}}\right) \\
+					                  = & \left(\left(\bigcap\nolimits_{\alpha\in\mathsf{A}_{n}}A_{\alpha}\right)\cap\left(\bigcap\nolimits_{\beta\in\mathsf{B}}B_{\beta}\right)\right)\cap\left(A_{\alpha_{n+1}}\cap B_{\beta_{1}}\right)  \\
+					                  = & \left(\bigcap\nolimits_{(\alpha,\beta)\in\mathsf{A}_{n}\times\mathsf{B}}A_{\alpha}\cap B_{\beta}\right)\cap\left(A_{\alpha_{n+1}}\cap B_{\beta_{1}}\right)                                        \\
+					                  = & \bigcap\nolimits_{(\alpha,\beta)\in\mathsf{A}_{n+1}\times\mathsf{B}}A_{\alpha}\cap B_{\beta}
+				                  \end{align*}
+			            \end{itemize}
+			            故
+			            \begin{align}
+				            \left(\bigcap\nolimits_{\alpha\in\mathsf{A}}A_{\alpha}\right)\cap\left(\bigcap\nolimits_{\beta\in\mathsf{B}}B_{\beta}\right)=\bigcap\nolimits_{(\alpha,\beta)\in\mathsf{A}\times\mathsf{B}}A_{\alpha}\cap B_{\beta} \label{eq:1-15}
+			            \end{align}
+			      \item 再证并集：同理由数学归纳法，将所有交集换为并集，并由并集
+			            的交换律\eqref{eq:1-8}与结合律\eqref{eq:1-10}，有
+			            \begin{align}
+				            \left(\bigcup\nolimits_{\alpha\in\mathsf{A}}A_{\alpha}\right)\cup\left(\bigcup\nolimits_{\beta\in\mathsf{B}}B_{\beta}\right)=\bigcup\nolimits_{(\alpha,\beta)\in\mathsf{A}\times\mathsf{B}}A_{\alpha}\cup B_{\beta} \label{eq:1-16}
+			            \end{align}
+		      \end{itemize}
+		\item \emph{分配率}：
+		      \begin{itemize}
+			      \item 先证并集分配交集：对\(n_{a}\)进行归纳，
+			            \begin{itemize}
+				            \item 当\(n_{a}=1\)时，对\(n_{b}\)进行归纳，
+				                  \begin{itemize}
+					                  \item 当\(n_{b}=1\)时显然成立，即
+					                        \begin{align*}
+						                        A_{\alpha_{1}}\cup B_{\beta_{1}}=\bigcap\nolimits_{(\alpha,\beta)\in\{\alpha_{1}\}\times\{\beta_{1}\}}A_{\alpha}\cup B_{\beta}
+					                        \end{align*}
+					                  \item 若当\(n_{b}\leq n\)时成立，即
+					                        \begin{align*}
+						                        A_{\alpha_{1}}\cup\left(\bigcap\nolimits_{\beta\in\mathsf{B}_{n}}B_{\beta}\right)=\bigcap\nolimits_{(\alpha,\beta)\in\{\alpha_{1}\}\times\mathsf{B}_{n}}A_{\alpha}\cup B_{\beta}
+					                        \end{align*}
+					                        则由分配率\eqref{eq:1-12}，
+					                        \begin{align*}
+						                          & A_{\alpha_{1}}\cup\left(\bigcap\nolimits_{\beta\in\mathsf{B}_{n+1}}B_{\beta}\right)                                                                            \\
+						                        = & A_{\alpha_{1}}\cup\left(\left(\bigcap\nolimits_{\beta\in\mathsf{B}_{n}}B_{\beta}\right)\cap B_{\beta_{n+1}}\right)                                             \\
+						                        = & \left(A_{\alpha_{1}}\cup\left(\bigcap\nolimits_{\beta\in\mathsf{B}_{n}}B_{\beta}\right)\right)\cap\left(A_{\alpha_{1}}\cup B_{\beta_{n+1}}\right)              \\
+						                        = & \left(\bigcap\nolimits_{(\alpha,\beta)\in\{\alpha_{1}\}\times\mathsf{B}_{n}}A_{\alpha}\cup B_{\beta}\right)\cap\left(A_{\alpha_{1}}\cup B_{\beta_{n+1}}\right) \\
+						                        = & \bigcap\nolimits_{(\alpha,\beta)\in\{\alpha_{1}\}\times\mathsf{B}_{n+1}}A_{\alpha}\cup B_{\beta}
+					                        \end{align*}
+				                  \end{itemize}
+				                  于是，
+				                  \begin{align*}
+					                  A_{\alpha_{1}}\cup\left(\bigcap\nolimits_{\beta\in\mathsf{B}}B_{\beta}\right)=\bigcap\nolimits_{(\alpha,\beta)\in\{\alpha_{1}\}\times\mathsf{B}}A_{\alpha}\cup B_{\beta}
+				                  \end{align*}
+				            \item 若\(n_{a}\leq n\)时成立，即
+				                  \begin{align*}
+					                  \left(\bigcap\nolimits_{\alpha\in\mathsf{A}_{n}}A_{\alpha}\right)\cup\left(\bigcap\nolimits_{\beta\in\mathsf{B}}B_{\beta}\right)=\bigcap\nolimits_{(\alpha,\beta)\in\mathsf{A}_{n}\times\mathsf{B}}A_{\alpha}\cup B_{\beta}
+				                  \end{align*}
+				                  则当\(n_{a}=n+1\)时，由并集交换律
+				                  \eqref{eq:1-8}与分配率\eqref{eq:1-12}，有
+				                  \begin{align*}
+					                    & \left(\bigcap\nolimits_{\alpha\in\mathsf{A}_{n+1}}A_{\alpha}\right)\cup\left(\bigcap\nolimits_{\beta\in\mathsf{B}}B_{\beta}\right)                                                                                                            \\
+					                  = & \left(\left(\bigcap\nolimits_{\alpha\in\mathsf{A}_{n}}A_{\alpha}\right)\cap A_{\alpha_{n+1}}\right)\cup\left(\bigcap\nolimits_{\beta\in\mathsf{B}}B_{\beta}\right)                                                                            \\
+					                  = & \left(\left(\bigcap\nolimits_{\alpha\in\mathsf{A}_{n}}A_{\alpha}\right)\cup\left(\bigcap\nolimits_{\beta\in\mathsf{B}}B_{\beta}\right)\right)\cap\left(A_{\alpha_{n+1}}\cup\left(\bigcap\nolimits_{\beta\in\mathsf{B}}B_{\beta}\right)\right) \\
+					                  = & \left(\bigcap\nolimits_{(\alpha,\beta)\in\mathsf{A}_{n}\times\mathsf{B}}A_{\alpha}\cup B_{\beta}\right)\cap\left(\bigcap\nolimits_{(\alpha,\beta)\in\{\alpha_{n+1}\}\times\mathsf{B}}A_{\alpha}\cup B_{\beta}\right)                          \\
+					                  = & \bigcap\nolimits_{(\alpha,\beta)\in(\mathsf{A}_{n}\times\mathsf{B})\cup(\{\alpha_{n+1}\}\times\mathsf{B})}A_{\alpha}\cup B_{\beta}                                                                                                            \\
+					                  = & \bigcap\nolimits_{(\alpha,\beta)\in\mathsf{A}_{n+1}\times\mathsf{B}}A_{\alpha}\cup B_{\beta}
+				                  \end{align*}
+			            \end{itemize}
+			            故
+			            \begin{align}
+				            \left(\bigcap\nolimits_{\alpha\in\mathsf{A}}A_{\alpha}\right)\cup\left(\bigcap\nolimits_{\beta\in\mathsf{B}}B_{\beta}\right)=\bigcap\nolimits_{(\alpha,\beta)\in\mathsf{A}\times\mathsf{B}}A_{\alpha}\cup B_{\beta} \label{eq:1-17}
+			            \end{align}
+			      \item 再证交集分配并集：同理，由数学归纳法，互换所有交集与并
+			            集，并由并集的交换律\eqref{eq:1-9}与结合律
+			            \eqref{eq:1-11}，有
+			            \begin{align}
+				            \left(\bigcup\nolimits_{\alpha\in\mathsf{A}}A_{\alpha}\right)\cap\left(\bigcup\nolimits_{\beta\in\mathsf{B}}B_{\beta}\right)=\bigcup\nolimits_{(\alpha,\beta)\in\mathsf{A}\times\mathsf{B}}A_{\alpha}\cap B_{\beta} \label{eq:1-18}
+			            \end{align}
+		      \end{itemize}
+		\item \emph{德摩根法则(de Morgan's laws)}：
+		      \begin{itemize}
+			      \item 先证交集：对\(n_{a}\)归纳，
+			            \begin{itemize}
+				            \item 当\(n_{a}=1\)时，显然成立：
+				                  \begin{align*}
+					                  \left(\bigcap\nolimits_{\alpha\in\{\alpha_{1}\}}A_{\alpha}\right)^{c}=A_{\alpha_{1}}^{c}=\bigcup\nolimits_{\alpha\in\{\alpha_{1}\}}A_{\alpha}^{c}
+				                  \end{align*}
+				            \item 若当\(n_{a}\leq n\)时成立，即
+				                  \begin{align*}
+					                  \left(\bigcap\nolimits_{\alpha\in\mathsf{A}_{n}}A_{\alpha}\right)^{c}=\bigcup\nolimits_{\alpha\in\mathsf{A}_{n}}A_{\alpha}^{c}
+				                  \end{align*}
+				                  则当\(n_{a}=n+1\)时，有\sidenote{此处需用到两
+					                  个集合的德摩根法则，证明如下：若
+					                  \(A\subseteq X\)且\(B\subseteq X\)，则由定
+					                  义，
+					                  \begin{align*}
+						                    & (A\cap B)^{c}                                                       \\
+						                  = & X\setminus(A\cap B)                                                 \\
+						                  = & \{x\in X;(x\in X)\land(x\notin(A\cap B))\}                          \\
+						                  = & \{x\in X;(x\in X)\land\lnot(x\in(A\cap B))\}                        \\
+						                  = & \{x\in X;(x\in X)\land\lnot((x\in A)\land(x\in B))\}                \\
+						                  = & \{x\in X;(x\in X)\land(\lnot(x\in A)\lor\lnot(x\in B))\}            \\
+						                  = & \{x\in X;(x\in X)\land((x\notin A)\lor(x\notin B))\}                \\
+						                  = & \{x\in X;((x\in X)\land(x\notin A))\lor((x\in X)\land(x\notin B))\} \\
+						                  = & \{x\in X;(x\in X)\land(x\notin A)\}                                 \\
+						                    & \cup\{x\in X;(x\in X)\land(x\notin B)\}                             \\
+						                  = & (X\setminus A)\cup(X\setminus B)                                    \\
+						                  = & A^{c}\cup B^{c}
+					                  \end{align*}
+				                  }
+				                  \begin{align*}
+					                    & \left(\bigcap\nolimits_{\alpha\in\mathsf{A}_{n+1}}A_{\alpha}\right)^{c}                                 \\
+					                  = & \left(\left(\bigcap\nolimits_{\alpha\in\mathsf{A}_{n}}A_{\alpha}\right)\cap A_{\alpha_{n+1}}\right)^{c} \\
+					                  = & \left(\bigcap\nolimits_{\alpha\in\mathsf{A}_{n}}A_{\alpha}\right)^{c}\cup A_{\alpha_{n+1}}^{c}          \\
+					                  = & \left(\bigcup\nolimits_{\alpha\in\mathsf{A}_{n}}A_{\alpha}^{c}\right)\cup A_{\alpha_{n+1}}^{c}          \\
+					                  = & \bigcup\nolimits_{\alpha\in\mathsf{A}_{n+1}}A_{\alpha}^{c}
+				                  \end{align*}
+			            \end{itemize}
+			            故
+			            \begin{align}
+				            \left(\bigcap\nolimits_{\alpha\in\mathsf{A}}A_{\alpha}\right)^{c}=\bigcup\nolimits_{\alpha\in\mathsf{A}}A_{\alpha}^{c} \label{eq:1-19}
+			            \end{align}
+			      \item 再证并集：同理，互换所有交集与并集，有
+			            \begin{align}
+				            \left(\bigcup\nolimits_{\alpha\in\mathsf{A}}A_{\alpha}\right)^{c}=\bigcap\nolimits_{\alpha\in\mathsf{A}}A_{\alpha}^{c} \label{eq:1-20}
+			            \end{align}
+		      \end{itemize}
+	\end{enumerate}
 \end{proof}
 
 \problem{1-2-4}{笛卡尔积一般无交换律}
@@ -334,14 +492,19 @@
 \begin{proof}
 	分两部分：
 	\begin{itemize}
-		\item \(\Leftarrow\)：显然
+		\item \(\Leftarrow\)：变量代换
 		      \begin{align*}
-			      X=Y\Rightarrow X\times Y=X\times X=Y\times X
+			                       & X\times Y \\
+			      \overset{X=Y}{=} & Y\times Y \\
+			      \overset{Y=X}{=} & Y\times X
 		      \end{align*}
-		\item \(\Rightarrow\)：假设\(X\neq Y\)，不妨设\(\exists x\in X:x\notin
-		      Y\)，则：
+		\item \(\Rightarrow\)：反证法。假设\(X\neq Y\)，不妨设\(\exists x\in
+		      X:x\notin Y\)，则：
 		      \begin{align*}
-			      \forall y\in Y:(x,y)\in X\times Y=Y\times X\Rightarrow x\in Y
+			                                              & \forall y\in Y     \\
+			      \implies                                & (x,y)\in X\times Y \\
+			      \overset{X\times Y=Y\times X}{\implies} & (x,y)\in Y\times X \\
+			      \implies                                & x\in Y
 		      \end{align*}
 		      矛盾。
 	\end{itemize}
@@ -389,8 +552,8 @@
 				            \implies & X\subseteq\bigcup_{A\in\mathcal{P}(X)}A
 			            \end{align*}
 		      \end{itemize}
-		\item 再证\(\bigcap_{A\in\mathcal{P}(X)}A=\emptyset\)：假设\(\exists
-		      x\in\bigcap_{A\in\mathcal{P}(X)}A\)，则\(\forall
+		\item 再证\(\bigcap\nolimits_{A\in\mathcal{P}(X)}A=\emptyset\)：假设\(\exists
+		      x\in\bigcap\nolimits_{A\in\mathcal{P}(X)}A\)，则\(\forall
 		      A\in\mathcal{P}(X):x\in A\)；但
 		      \(\emptyset\subseteq\mathcal{P}(X)\Rightarrow x\in\emptyset\)，矛
 		      盾。
