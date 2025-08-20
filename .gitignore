@@ -1,6 +1,5 @@
 *
+!**/
+!*.tex
 !README.md
 !.gitignore
-!main.tex
-!chapters/
-!chapters/**
