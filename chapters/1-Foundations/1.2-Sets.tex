@@ -531,23 +531,40 @@
 	\begin{itemize}
 		\item 先证\(\bigcup_{A\in\mathcal{P}(X)}A=X\)：
 		      \begin{itemize}
-			      \item \(\subseteq\)：
+			      \item \(\subseteq\)：由定义，
 			            \begin{align*}
-				                     & \forall x\in\bigcup_{A\in\mathcal{P}(X)}A\iff \exists A_{x}\subseteq X:x\in A_{x}\Rightarrow x\in X \\
-				            \implies & \bigcup_{A\in\mathcal{P}(X)}A\subseteq X
+				                     & \forall x\in\bigcup_{A\in\mathcal{P}(X)}A \\
+				            \implies & \exists A_{x}\subseteq X:x\in A_{x}       \\
+				            \implies & x\in X
 			            \end{align*}
-			      \item \(\supseteq\)：\(\forall x\in X\)，构造\(A_{x}:=\{x\}\)，
 			            则
 			            \begin{align*}
-				                     & A_{x}\subseteq X\land A_{x}\in\mathcal{P}(X)\Rightarrow x\in\bigcup_{A\in\mathcal{P}(X)}A \\
-				            \implies & X\subseteq\bigcup_{A\in\mathcal{P}(X)}A
+				            \bigcup_{A\in\mathcal{P}(X)}A\subseteq X
+			            \end{align*}
+			      \item \(\supseteq\)：\(\forall x\in X\)，构造\(A_{x}:=\{x\}\)，
+			            则由定义，
+			            \begin{align*}
+				                     & A_{x}\subseteq X                  \\
+				            \implies & A_{x}\in\mathcal{P}(X)            \\
+				            \implies & x\in\bigcup_{A\in\mathcal{P}(X)}A
+			            \end{align*}
+			            则
+			            \begin{align*}
+				            X\subseteq\bigcup_{A\in\mathcal{P}(X)}A
 			            \end{align*}
 		      \end{itemize}
-		\item 再证\(\bigcap\nolimits_{A\in\mathcal{P}(X)}A=\emptyset\)：假设\(\exists
-		      x\in\bigcap\nolimits_{A\in\mathcal{P}(X)}A\)，则\(\forall
-		      A\in\mathcal{P}(X):x\in A\)；但
+		      故
+		      \begin{align}
+			      \bigcup_{A\in\mathcal{P}(X)}A=X \label{eq:1-21}
+		      \end{align}
+		\item 再证\(\bigcap\nolimits_{A\in\mathcal{P}(X)}A=\emptyset\)：假设
+		      \(\exists x\in\bigcap\nolimits_{A\in\mathcal{P}(X)}A\)，则
+		      \(\forall A\in\mathcal{P}(X):x\in A\)；另一方面，
 		      \(\emptyset\subseteq\mathcal{P}(X)\Rightarrow x\in\emptyset\)，矛
-		      盾。
+		      盾。故
+		      \begin{align}
+			      \bigcap\nolimits_{A\in\mathcal{P}(X)}A=\emptyset \label{eq:1-22}
+		      \end{align}
 	\end{itemize}
 \end{newproof}
 
