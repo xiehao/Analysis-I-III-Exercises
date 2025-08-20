@@ -364,6 +364,7 @@
 				                  \end{align*}
 				                  则当\(n_{a}=n+1\)时，由并集交换律
 				                  \eqref{eq:1-8}与分配率\eqref{eq:1-12}，有
+				                  \sidenote{最后的等式须用到\eqref{eq:1-24}。}
 				                  \begin{align*}
 					                    & \left(\bigcap\nolimits_{\alpha\in\mathsf{A}_{n+1}}A_{\alpha}\right)\cup\left(\bigcap\nolimits_{\beta\in\mathsf{B}}B_{\beta}\right)                                                                                                            \\
 					                  = & \left(\left(\bigcap\nolimits_{\alpha\in\mathsf{A}_{n}}A_{\alpha}\right)\cap A_{\alpha_{n+1}}\right)\cup\left(\bigcap\nolimits_{\beta\in\mathsf{B}}B_{\beta}\right)                                                                            \\
@@ -571,7 +572,7 @@
 \problem{1-2-7}{子集叉积性质}
 
 \begin{newproof}
-	由定义：
+	\(\)
 	\begin{enumerate}[label=(\alph{*})]
 		\item 由已知，\(A\times B\neq\emptyset\Rightarrow A\neq\emptyset\land
 		      B\neq\emptyset\)，
@@ -595,34 +596,48 @@
 		      \end{itemize}
 		      故
 		      \begin{align}
-			      A\times B\subseteq X\times Y\iff(A\subseteq X)\land(B\subseteq Y)
+			      A\times B\subseteq X\times Y\iff(A\subseteq X)\land(B\subseteq Y) \label{eq:1-23}
 		      \end{align}
-		\item 互相包含：
-		      \begin{itemize}
-			      \item \(\subseteq\)：
-			      \item \(\supseteq\)：
-		      \end{itemize}
+		\item \emph{分配率}：由定义，
+		      \begin{align*}
+			           & \forall (x,y)\in((X\times Y)\cup(A\times Y)) \\
+			      \iff & (x,y)\in(X\times Y)\lor(x,y)\in(A\times Y)   \\
+			      \iff & (x\in X\land y\in Y)\lor(x\in A\land y\in Y) \\
+			      \iff & (x\in X\lor x\in A)\land y\in Y              \\
+			      \iff & x\in(X\cup A)\land y\in Y                    \\
+			      \iff & (x,y)\in((X\cup A)\times Y)
+		      \end{align*}
 		      故
 		      \begin{align}
-			      (X\times Y)\cup(A\times Y)=(X\cup A)\times Y
+			      (X\times Y)\cup(A\times Y)=(X\cup A)\times Y \label{eq:1-24}
 		      \end{align}
-		\item 互相包含：
-		      \begin{itemize}
-			      \item \(\subseteq\)：
-			      \item \(\supseteq\)：
-		      \end{itemize}
+		\item 由定义，
+		      \begin{align*}
+			           & \forall(x,y)\in((X\times Y)\cap(A\times B))   \\
+			      \iff & (x,y)\in(X\times Y)\land(x,y)\in(A\times B)   \\
+			      \iff & (x\in X\land y\in Y)\land(x\in A\land y\in B) \\
+			      \iff & (x\in X\land x\in A)\land(y\in Y\land y\in B) \\
+			      \iff & (x\in(X\cap A))\land(y\in(Y\cap B))           \\
+			      \iff & (x,y)\in((X\cap A)\times(Y\cap B))
+		      \end{align*}
 		      故
 		      \begin{align}
-			      (X\times Y)\cap(A\times B)=(X\cap A)\times(Y\cap B)
+			      (X\times Y)\cap(A\times B)=(X\cap A)\times(Y\cap B) \label{eq:1-25}
 		      \end{align}
-		\item 互相包含：
-		      \begin{itemize}
-			      \item \(\subseteq\)：
-			      \item \(\supseteq\)：
-		      \end{itemize}
+		\item 由定义，
+		      \begin{align*}
+			           & \forall(x,y)\in((X\times Y)\setminus(A\times B))                              \\
+			      \iff & (x,y)\in(X\times Y)\land(x,y)\notin(A\times B)                                \\
+			      \iff & (x\in X\land y\in Y)\land(x\notin A\lor y\notin B)                            \\
+			      \iff & (x\in X\land y\in Y\land x\notin A)\lor(x\in X\land y\in Y\land y\notin B)    \\
+			      \iff & ((x\in X\land x\notin A)\land y\in Y)\lor(x\in X\land(y\in Y\land y\notin B)) \\
+			      \iff & (x\in(X\setminus A)\land y\in Y)\lor(x\in X\land y\in(Y\setminus B))          \\
+			      \iff & (x,y)\in((X\setminus A)\times Y)\lor(x,y)\in(X\times(Y\setminus B))           \\
+			      \iff & (x,y)\in((X\setminus A)\times Y)\cup(X\times(Y\setminus B))
+		      \end{align*}
 		      故
 		      \begin{align}
-			      (X\times Y)\setminus(A\times B)=((X\setminus A)\times Y)\cup(X\times(Y\setminus B))
+			      (X\times Y)\setminus(A\times B)=((X\setminus A)\times Y)\cup(X\times(Y\setminus B)) \label{eq:1-26}
 		      \end{align}
 	\end{enumerate}
 \end{newproof}
