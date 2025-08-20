@@ -1,0 +1,58 @@
+\documentclass[../../main.tex]{subfiles}
+
+\begin{document}
+
+\section{数理逻辑基础}
+\label{sec:foundations-of-logics}
+
+\problem{1-1-1}{辛普森一家}
+
+\begin{newproof}
+	对Homer、Marggie、Bart、Marge、Lisa等5人，令：
+	\begin{align*}
+		A & :=\text{Homer出席}   \\
+		B & :=\text{Marggie出席} \\
+		C & :=\text{Bart出席}    \\
+		D & :=\text{Marge出席}   \\
+		E & :=\text{Lisa出席}
+	\end{align*}
+	则已知条件可转换为：
+	\begin{align}
+		 & A \Rightarrow D \label{eq:1-1}                        \\
+		 & B \lor E \label{eq:1-2}                               \\
+		 & (D \land\lnot C) \lor (\lnot D \land C)\label{eq:1-3} \\
+		 & (C \land E) \lor \lnot(C \lor E) \label{eq:1-4}       \\
+		 & B \Rightarrow E \label{eq:1-5}                        \\
+		 & B \Rightarrow A \label{eq:1-6}
+	\end{align}
+	假设\(B\)为真，则分别由\eqref{eq:1-5}与\eqref{eq:1-6}出发\sidenote{前者经过
+		\eqref{eq:1-4}，后者经过\eqref{eq:1-1}、\eqref{eq:1-3}。}，有
+	\[
+		\begin{cases}
+			B\Rightarrow E\Rightarrow C \\
+			B\Rightarrow A\Rightarrow D\Rightarrow \lnot C
+		\end{cases}
+	\]
+	矛盾，故\(B\)为假，则分别由
+	\eqref{eq:1-2}、\eqref{eq:1-4}、\eqref{eq:1-3}、\eqref{eq:1-1}：
+	\[
+		\lnot B\Rightarrow E\Rightarrow C\Rightarrow\lnot D\Rightarrow\lnot A
+	\]
+	综上，\(C\)与\(E\)为真，其余为假，即只有Bart与Lisa出席。
+\end{newproof}
+
+\problem{1-1-2}{德古拉伯爵的书}
+
+\begin{newproof}
+	令\(N\)为书数目，\(n_k\geq0\)为第\(k\)本书的字数，其中
+	\(k\in\{1,2,\dots,N\}\)，由\(\forall i,j\in\{1,2,\dots,N\}:n_{i}\neq
+	n_{j}\)，且\(\sum_{k=1}^{N}n_{k}<N\)，不妨设\(n_{1}<n_{2}<\cdots<n_{N}\)，则
+	\begin{align*}
+		         & \forall k\in\{1,2,\dots,N\}:n_k\leq1                  \\
+		\implies & (N=1\land n_{1}=0)\lor(N=2\land n_{1}=0\land n_{2}=1) \\
+		\implies & \exists k^{*}\in\{1,2,\dots,N\}:n_{k^{*}}=0
+	\end{align*}
+	即：定有一本无字书。
+\end{newproof}
+
+\end{document}

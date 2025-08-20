@@ -8,42 +8,11 @@
     fontmethod=modern,
 ]{kaobook}
 
-\usepackage{ctex}
-
-\setCJKmainfont{Noto Serif CJK SC}[%
-    BoldFont = Noto Serif CJK SC Black,
-    ItalicFont = Noto Serif CJK SC Bold,
-    % ItalicFont = LXGW WenKai,
-    % BoldItalicFont = LXGW WenKai Bold,
-]%
-\setCJKsansfont{Noto Sans CJK SC}[%
-    BoldFont = Noto Sans CJK SC Black,
-    ItalicFont = Noto Sans CJK SC Medium, 
-]%
-\setCJKmonofont{Noto Sans Mono CJK SC}[%
-    BoldFont = Noto Sans Mono CJK SC Black,
-    % ItalicFont = LXGW WenKai Mono,
-]%
-
-\usepackage{amsthm}
-\allowdisplaybreaks
-
-\newcommand{\problem}[2]{\subsection{#2}\label{prob:#1}}
-\renewcommand{\thesubsection}{习题\arabic{*}.}
-\setcounter{margintocdepth}{\sectiontocdepth}
-\setcounter{tocdepth}{\sectiontocdepth}
+\input{preamble.tex}
 
 \begin{document}
 
-\renewcommand{\contentsname}{目次}
-
-\titlehead{参考答案系列}
-\subject{自制}
-\title{《分析》习题参考答案}
-\subtitle{基于Amann与Escher合著的\emph{Analysis}三卷本}
-\author{无名\thanks{来自无名处}}
-\date{日期不详}
-\publishers{无名出版社}
+% \renewcommand{\contentsname}{目次}
 
 \frontmatter
 
@@ -58,17 +27,17 @@
 \mainmatter
 \setchapterstyle{kao}
 \setchapterpreamble[u]{\margintoc}
-\input{chapters/1-Foundations.tex}
-\input{chapters/2-Convergence.tex}
-\input{chapters/3-ContinuousFunctions.tex}
-\input{chapters/4-DifferentiationInOnVariable.tex}
-\input{chapters/5-SequencesOfFunctions.tex}
-\input{chapters/6-IntegralCalculusInOnVariable.tex}
-\input{chapters/7-MultivariableDifferentialCalculus.tex}
-\input{chapters/8-LineIntegrals.tex}
-\input{chapters/9-ElementsOfMeasureTheory.tex}
-\input{chapters/10-IntegrationTheory.tex}
-\input{chapters/11-ManifoldsAndDifferentialForms.tex}
-\input{chapters/12-IntegrationOnManifolds.tex}
+\subfile{chapters/1-Foundations.tex}
+\subfile{chapters/2-Convergence.tex}
+\subfile{chapters/3-ContinuousFunctions.tex}
+\subfile{chapters/4-DifferentiationInOnVariable.tex}
+\subfile{chapters/5-SequencesOfFunctions.tex}
+\subfile{chapters/6-IntegralCalculusInOnVariable.tex}
+\subfile{chapters/7-MultivariableDifferentialCalculus.tex}
+\subfile{chapters/8-LineIntegrals.tex}
+\subfile{chapters/9-ElementsOfMeasureTheory.tex}
+\subfile{chapters/10-IntegrationTheory.tex}
+\subfile{chapters/11-ManifoldsAndDifferentialForms.tex}
+\subfile{chapters/12-IntegrationOnManifolds.tex}
 
 \end{document}

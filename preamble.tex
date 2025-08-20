@@ -1,0 +1,46 @@
+\usepackage{subfiles}
+\usepackage{ctex}
+
+\setCJKmainfont{Noto Serif CJK SC}[%
+    BoldFont = Noto Serif CJK SC Black,
+    ItalicFont = Noto Serif CJK SC Bold,
+    % ItalicFont = LXGW WenKai,
+    % BoldItalicFont = LXGW WenKai Bold,
+]%
+\setCJKsansfont{Noto Sans CJK SC}[%
+    BoldFont = Noto Sans CJK SC Black,
+    ItalicFont = Noto Sans CJK SC Medium, 
+]%
+\setCJKmonofont{Noto Sans Mono CJK SC}[%
+    BoldFont = Noto Sans Mono CJK SC Black,
+    % ItalicFont = LXGW WenKai Mono,
+]%
+
+\usepackage{amsthm}
+\allowdisplaybreaks
+
+\usepackage{setspace}
+\setstretch{1.25}
+
+\newenvironment{newproof}{
+    \begin{proof}
+        \setstretch{1.25}
+}{
+    \end{proof}
+}
+
+\AtBeginDocument{
+    \renewcommand{\contentsname}{目次}
+}
+\newcommand{\problem}[2]{\subsection{#2}\label{prob:#1}}
+\renewcommand{\thesubsection}{习题\arabic{*}.}
+\setcounter{margintocdepth}{\sectiontocdepth}
+\setcounter{tocdepth}{\sectiontocdepth}
+
+\titlehead{参考答案系列}
+\subject{自制}
+\title{《分析》习题参考答案}
+\subtitle{基于Amann与Escher合著的\emph{Analysis}三卷本}
+\author{无名\thanks{来自无名处}}
+\date{日期不详}
+\publishers{无名出版社}

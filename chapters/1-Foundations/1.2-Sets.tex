@@ -1,0 +1,619 @@
+\documentclass[../../main.tex]{subfiles}
+
+\begin{document}
+
+\section{集合}
+\label{sec:sets}
+
+\problem{1-2-1}{包含的传递性}
+
+\begin{newproof}
+	由包含定义，
+	\begin{align*}
+		\forall x\in X\overset{X\subseteq Y}{\implies}x\in Y\overset{Y\subseteq Z}{\implies}x\in Z
+	\end{align*}
+	故
+	\begin{align}
+		 & (X\subseteq Y)\land(Y\subseteq Z)\implies X\subseteq Z \label{eq:1-7}
+	\end{align}
+\end{newproof}
+
+\problem{1-2-2}{命题2.4}
+
+\begin{newproof}
+	\(\)
+	\begin{enumerate}[label=(\roman{*})]
+		\item \emph{交换律}：
+		      \begin{itemize}
+			      \item 先证并集：
+			            \begin{itemize}
+				            \item \(\subseteq\)：由定义，
+				                  \begin{align*}
+					                  \forall x\in X\cup Y\implies x\in X\lor x\in Y
+				                  \end{align*}
+				                  前者由并集定义，
+				                  \begin{align*}
+					                  x\in X\overset{X\subseteq(Y\cup X)}{\implies} & x\in(Y\cup X)
+				                  \end{align*}
+				                  后者同理，
+				                  \begin{align*}
+					                  x\in Y\overset{Y\subseteq(Y\cup X)}{\implies} & x\in(Y\cup X)
+				                  \end{align*}
+				                  则，
+				                  \begin{align*}
+					                  (X\cup Y)\subseteq(Y\cup X)
+				                  \end{align*}
+				            \item \(\supseteq\)：交换\(X\)与\(Y\)即可。
+			            \end{itemize}
+			            故：
+			            \begin{align}
+				            X\cup Y=Y\cup X \label{eq:1-8}
+			            \end{align}
+			      \item 再证交集：
+			            \begin{itemize}
+				            \item \(\subseteq\)：由定义，
+				                  \begin{align*}
+					                           & \forall x\in(X\cap Y) \\
+					                  \implies & x\in X\land x\in Y    \\
+					                  \implies & x\in Y\land x\in X    \\
+					                  \implies & x\in(Y\cap X)
+				                  \end{align*}
+				                  则，
+				                  \begin{align*}
+					                  (X\cap Y)\subseteq(Y\cap X)
+				                  \end{align*}
+				            \item \(\supseteq\)：交换\(X\)与\(Y\)即可。
+			            \end{itemize}
+			            故：
+			            \begin{align}
+				            X\cap Y=Y\cap X \label{eq:1-9}
+			            \end{align}
+		      \end{itemize}
+		\item \emph{结合律}：
+		      \begin{itemize}
+			      \item 先证并集：
+			            \begin{itemize}
+				            \item \(\subseteq\)：由定义，
+				                  \begin{align*}
+					                           & \forall x\in(X\cup(Y\cup Z)) \\
+					                  \implies & x\in X\lor x\in(Y\cup Z)     \\
+					                  \implies & x\in X\lor x\in Y\lor x\in Z \\
+					                  \implies & x\in(X\cup Y)\lor x\in Z     \\
+					                  \implies & x\in((X\cup Y)\cup Z)
+				                  \end{align*}
+				                  则，
+				                  \begin{align*}
+					                  (X\cup(Y\cup Z))\subseteq((X\cup Y)\cup Z)
+				                  \end{align*}
+				            \item \(\supseteq\)：由交换律\eqref{eq:1-8}，
+				                  \begin{align*}
+					                  X\cup(Y\cup Z)=(Y\cup Z)\cup X=(Z\cup Y)\cup X \\
+					                  (X\cup Y)\cup Z=Z\cup(X\cup Y)=Z\cup(Y\cup X)
+				                  \end{align*}
+				                  则，
+				                  \begin{align*}
+					                  ((Z\cup Y)\cup X)\subseteq(Z\cup(Y\cup X))
+				                  \end{align*}
+				                  交换\(X\)与\(Z\)即可。
+			            \end{itemize}
+			            故：
+			            \begin{align}
+				            X\cup(Y\cup Z)=(X\cup Y)\cup Z \label{eq:1-10}
+			            \end{align}
+			      \item 再证交集：
+			            \begin{itemize}
+				            \item \(\subseteq\)：由定义，
+				                  \begin{align*}
+					                           & \forall x\in(X\cap(Y\cap Z))    \\
+					                  \implies & x\in X\land x\in(Y\cap Z)       \\
+					                  \implies & x\in X\land(x\in Y\land x\in Z) \\
+					                  \implies & x\in X\land x\in Y\land x\in Z  \\
+					                  \implies & x\in(X\cap Y)\land x\in Z       \\
+					                  \implies & x\in((X\cap Y)\cap Z)
+				                  \end{align*}
+				                  则，
+				                  \begin{align*}
+					                  (X\cap(Y\cap Z))\subseteq((X\cap Y)\cap Z)
+				                  \end{align*}
+				            \item \(\supseteq\)：同理，由交换律\eqref{eq:1-9}并
+				                  交换\(X\)与\(Z\)可得。
+			            \end{itemize}
+			            故
+			            \begin{align}
+				            X\cap(Y\cap Z)=(X\cap Y)\cap Z \label{eq:1-11}
+			            \end{align}
+		      \end{itemize}
+		\item \emph{分配率}：
+		      \begin{itemize}
+			      \item 先证并集分配交集：
+			            \begin{itemize}
+				            \item \(\subseteq\)：由定义，
+				                  \begin{align*}
+					                           & \forall x\in(X\cup(Y\cap Z)) \\
+					                  \implies & x\in X\lor x\in(Y\cap Z)     \\
+					                  \implies & x\in X\lor x\in Y            \\
+					                  \implies & x\in(X\cup Y)
+				                  \end{align*}
+				                  同理，有\(x\in(X\cup Z)\)，于是
+				                  \begin{align*}
+					                  x\in((X\cup Y)\cap(X\cup Z))
+				                  \end{align*}
+				                  则
+				                  \begin{align*}
+					                  (X\cup(Y\cap Z))\subseteq((X\cup Y)\cap(X\cup Z))
+				                  \end{align*}
+				            \item \(\supseteq\)：由定义，
+				                  \begin{align*}
+					                                                           & \forall x\in((X\cup Y)\cap(X\cup Z))             \\
+					                  \implies                                 & x\in(X\cup Y)\land x\in(X\cup Z)                 \\
+					                  \implies                                 & (x\in X\land x\in X)\lor(x\in X\land x\in Z)     \\
+					                                                           & \lor(x\in Y\land x\in X)\lor(x\in Y\land x\in Z) \\
+					                  \implies                                 & x\in X\lor x\in(X\cap Z)                         \\
+					                                                           & \lor x\in(Y\cap X)\lor x\in(Y\cap Z)             \\
+					                  \overset{(X\cap Z)\subseteq X}{\implies} & x\in X\lor x\in(Y\cap X)\lor x\in(Y\cap Z)       \\
+					                  \overset{(Y\cap X)\subseteq X}{\implies} & x\in X\lor x\in(Y\cap Z)                         \\
+					                  \implies                                 & x\in(X\cup(Y\cap Z))
+				                  \end{align*}
+				                  则
+				                  \begin{align*}
+					                  ((X\cup Y)\cap(X\cup Z))\subseteq(X\cup(Y\cap Z))
+				                  \end{align*}
+			            \end{itemize}
+			            故：
+			            \begin{align}
+				            X\cup(Y\cap Z)=(X\cup Y)\cap(X\cup Z) \label{eq:1-12}
+			            \end{align}
+			      \item 再证交集分配并集：
+			            \begin{itemize}
+				            \item \(\subseteq\)：由定义，
+				                  \begin{align*}
+					                           & \forall x\in(X\cap(Y\cup Z))                 \\
+					                  \implies & x\in X\land x\in(Y\cup Z)                    \\
+					                  \implies & (x\in X\land x\in Y)\lor(x\in X\land x\in Z) \\
+					                  \implies & x\in(X\cap Y)\lor x\in(X\cap Z)              \\
+					                  \implies & x\in((X\cap Y)\cup(X\cap Z))
+				                  \end{align*}
+				                  则
+				                  \begin{align*}
+					                  (X\cap(Y\cup Z))\subseteq((X\cap Y)\cup(X\cap Z))
+				                  \end{align*}
+				            \item \(\supseteq\)：由定义，
+				                  \begin{align*}
+					                           & \forall x\in((X\cap Y)\cup(X\cap Z)) \\
+					                  \implies & x\in(X\cap Y)\lor x\in(X\cap Z)      \\
+					                  \implies & x\in X\lor x\in X                    \\
+					                  \implies & x\in X
+				                  \end{align*}
+				                  同理，有\(x\in Y\lor x\in Z\)，即\(x\in(Y\cup
+				                  Z)\)，于是
+				                  \begin{align*}
+					                  x\in(X\cap(Y\cup Z))
+				                  \end{align*}
+				                  则
+				                  \begin{align*}
+					                  ((X\cap Y)\cup(X\cap Z))\subseteq(X\cap(Y\cup Z))
+				                  \end{align*}
+			            \end{itemize}
+			            故
+			            \begin{align}
+				            X\cap(Y\cup Z)=(X\cap Y)\cup(X\cap Z) \label{eq:1-13}
+			            \end{align}
+		      \end{itemize}
+		\item \emph{包含性质}：
+		      \begin{itemize}
+			      \item 先证\(X\subseteq Y\iff X\cup Y=Y\)：
+			            \begin{itemize}
+				            \item \(\Rightarrow\)：
+				                  \begin{itemize}
+					                  \item \(\subseteq\)：由定义，
+					                        \begin{align*}
+						                                                         & \forall x\in(X\cup Y) \\
+						                        \implies                         & x\in X\lor x\in Y     \\
+						                        \overset{X\subseteq Y}{\implies} & x\in Y
+					                        \end{align*}
+					                        则
+					                        \begin{align*}
+						                        (X\cup Y)\subseteq Y
+					                        \end{align*}
+					                  \item \(\supseteq\)：由并集定义显然成立。
+				                  \end{itemize}
+				                  故
+				                  \begin{align*}
+					                  X\cup Y=Y
+				                  \end{align*}
+				            \item \(\Leftarrow\)：由并集定义，
+				                  \begin{align*}
+					                                                & X\subseteq(X\cup Y) \\
+					                  \overset{X\cup Y=Y}{\implies} & X\subseteq Y
+				                  \end{align*}
+			            \end{itemize}
+			      \item 再证\(X\subseteq Y\iff X\cap Y=X\)：
+			            \begin{itemize}
+				            \item \(\Rightarrow\)：
+				                  \begin{itemize}
+					                  \item \(\subseteq\)：由交集定义，
+					                        \begin{align*}
+						                                 & \forall x\in(X\cap Y) \\
+						                        \implies & x\in X\land x\in Y    \\
+						                        \implies & x\in X
+					                        \end{align*}
+					                        则
+					                        \begin{align*}
+						                        (X\cap Y)\subseteq X
+					                        \end{align*}
+					                  \item \(\supseteq\)：由定义，
+					                        \begin{align*}
+						                                                         & \forall x\in X     \\
+						                        \overset{X\subseteq Y}{\implies} & x\in Y             \\
+						                        \implies                         & x\in X\land x\in Y \\
+						                        \implies                         & x\in(X\cap Y)
+					                        \end{align*}
+					                        则
+					                        \begin{align*}
+						                        X\subseteq(X\cap Y)
+					                        \end{align*}
+				                  \end{itemize}
+				                  故
+				                  \begin{align*}
+					                  X\cap Y=X
+				                  \end{align*}
+				            \item \(\Leftarrow\)：由交集定义，
+				                  \begin{align*}
+					                                                & (X\cap Y)\subseteq Y \\
+					                  \overset{X\cap Y=X}{\implies} & X\subseteq Y
+				                  \end{align*}
+			            \end{itemize}
+			      \item 综上，
+			            \begin{align}
+				            X\subseteq Y\iff X\cup Y=Y\iff X\cap Y=X \label{eq:1-14}
+			            \end{align}
+		      \end{itemize}
+	\end{enumerate}
+\end{newproof}
+
+\problem{1-2-3}{命题2.7}
+
+\begin{newproof}
+	不妨令\(\mathsf{A}\)与\(\mathsf{B}\)中的元素个数分别为\(n_{a}\)与\(n_{b}\)，
+	且\(n_{a},n_{b}\in\mathbb{N}\)；此外，为简化符号，令
+	\(\mathsf{A}_{n}:=\{\alpha_{1},\dots,\alpha_{n}\}\)且
+	\(\mathsf{B}_{n}:=\{\beta_{1},\dots,\beta_{n}\}\)：
+	\begin{enumerate}[label=(\alph{*})]
+		\item \emph{结合律}：
+		      \begin{itemize}
+			      \item 先证交集：对\(n_{a}\)进行归纳，
+			            \begin{itemize}
+				            \item 当\(n_{a}=1\)时，对\(n_{b}\)进行归纳：
+				                  \begin{itemize}
+					                  \item 当\(n_{b}=1\)时显然成立，即
+					                        \begin{align*}
+						                        A_{\alpha_{1}}\cap B_{\beta_{1}}=\bigcap\nolimits_{(\alpha,\beta)\in\{\alpha_{1}\}\times\{\beta_{1}\}}A_{\alpha}\cap B_{\beta}
+					                        \end{align*}
+					                  \item 若当\(n_{b}\leq n\)时成立，即
+					                        \begin{align*}
+						                        A_{\alpha_{1}}\cap\left(\bigcap\nolimits_{\beta\in\mathsf{B}_{n}}B_{\beta}\right)=\bigcap\nolimits_{(\alpha,\beta)\in\{\alpha_{1}\}\times\mathsf{B}_{n}}A_{\alpha}\cap B_{\beta}
+					                        \end{align*}
+					                        则当\(n_{a}=n+1\)时，由交集的交换律
+					                        \eqref{eq:1-9}与结合律
+					                        \eqref{eq:1-11}，
+					                        \begin{align*}
+						                          & A_{\alpha_{1}}\cap\left(\bigcap\nolimits_{\beta\in\mathsf{B}_{n+1}}B_{\beta}\right)                                                                 \\
+						                        = & (A_{\alpha_{1}}\cap A_{\alpha_{1}})\cap\left(\left(\bigcap\nolimits_{\beta\in\mathsf{B}_{n}}B_{\beta}\right)\cap B_{\beta_{n+1}}\right)             \\
+						                        = & \left(A_{\alpha_{1}}\cap\left(\bigcap\nolimits_{\beta\in\mathsf{B}_{n}}B_{\beta}\right)\right)\cap(A_{\alpha_{1}}\cap B_{\beta_{n+1}})              \\
+						                        = & \left(\bigcap\nolimits_{(\alpha,\beta)\in\{\alpha_{1}\}\times\mathsf{B}_{n}}A_{\alpha}\cap B_{\beta}\right)\cap(A_{\alpha_{1}}\cap B_{\beta_{n+1}}) \\
+						                        = & \bigcap\nolimits_{(\alpha,\beta)\in\{\alpha_{1}\}\times\mathsf{B}_{n+1}}A_{\alpha}\cap B_{\beta}
+					                        \end{align*}
+				                  \end{itemize}
+				                  于是，
+				                  \begin{align*}
+					                  A_{\alpha_{1}}\cap\left(\bigcap\nolimits_{\beta\in\mathsf{B}}B_{\beta}\right)=\bigcap\nolimits_{(\alpha,\beta)\in\{\alpha_{1}\}\times\mathsf{B}}A_{\alpha}\cap B_{\beta}
+				                  \end{align*}
+				            \item 若当\(n_{a}\leq n\)时成立，即
+				                  \begin{align*}
+					                  \left(\bigcap\nolimits_{\alpha\in\mathsf{A}_{n}}A_{\alpha}\right)\cap\left(\bigcap\nolimits_{\beta\in\mathsf{B}}B_{\beta}\right)=\bigcap\nolimits_{(\alpha,\beta)\in\mathsf{A}_{n}\times\mathsf{B}}A_{\alpha}\cap B_{\beta}
+				                  \end{align*}
+				                  则当\(n_{a}=n+1\)时，同理有
+				                  \begin{align*}
+					                    & \left(\bigcap\nolimits_{\alpha\in\mathsf{A}_{n+1}}A_{\alpha}\right)\cap\left(\bigcap\nolimits_{\beta\in\mathsf{B}}B_{\beta}\right)                                                                \\
+					                  = & \left(\left(\bigcap\nolimits_{\alpha\in\mathsf{A}_{n}}A_{\alpha}\right)\cap A_{\alpha_{n+1}}\right)\cap\left(\left(\bigcap\nolimits_{\beta\in\mathsf{B}}B_{\beta}\right)\cap B_{\beta_{1}}\right) \\
+					                  = & \left(\left(\bigcap\nolimits_{\alpha\in\mathsf{A}_{n}}A_{\alpha}\right)\cap\left(\bigcap\nolimits_{\beta\in\mathsf{B}}B_{\beta}\right)\right)\cap\left(A_{\alpha_{n+1}}\cap B_{\beta_{1}}\right)  \\
+					                  = & \left(\bigcap\nolimits_{(\alpha,\beta)\in\mathsf{A}_{n}\times\mathsf{B}}A_{\alpha}\cap B_{\beta}\right)\cap\left(A_{\alpha_{n+1}}\cap B_{\beta_{1}}\right)                                        \\
+					                  = & \bigcap\nolimits_{(\alpha,\beta)\in\mathsf{A}_{n+1}\times\mathsf{B}}A_{\alpha}\cap B_{\beta}
+				                  \end{align*}
+			            \end{itemize}
+			            故
+			            \begin{align}
+				            \left(\bigcap\nolimits_{\alpha\in\mathsf{A}}A_{\alpha}\right)\cap\left(\bigcap\nolimits_{\beta\in\mathsf{B}}B_{\beta}\right)=\bigcap\nolimits_{(\alpha,\beta)\in\mathsf{A}\times\mathsf{B}}A_{\alpha}\cap B_{\beta} \label{eq:1-15}
+			            \end{align}
+			      \item 再证并集：同理由数学归纳法，将所有交集换为并集，并由并集
+			            的交换律\eqref{eq:1-8}与结合律\eqref{eq:1-10}，有
+			            \begin{align}
+				            \left(\bigcup\nolimits_{\alpha\in\mathsf{A}}A_{\alpha}\right)\cup\left(\bigcup\nolimits_{\beta\in\mathsf{B}}B_{\beta}\right)=\bigcup\nolimits_{(\alpha,\beta)\in\mathsf{A}\times\mathsf{B}}A_{\alpha}\cup B_{\beta} \label{eq:1-16}
+			            \end{align}
+		      \end{itemize}
+		\item \emph{分配率}：
+		      \begin{itemize}
+			      \item 先证并集分配交集：对\(n_{a}\)进行归纳，
+			            \begin{itemize}
+				            \item 当\(n_{a}=1\)时，对\(n_{b}\)进行归纳，
+				                  \begin{itemize}
+					                  \item 当\(n_{b}=1\)时显然成立，即
+					                        \begin{align*}
+						                        A_{\alpha_{1}}\cup B_{\beta_{1}}=\bigcap\nolimits_{(\alpha,\beta)\in\{\alpha_{1}\}\times\{\beta_{1}\}}A_{\alpha}\cup B_{\beta}
+					                        \end{align*}
+					                  \item 若当\(n_{b}\leq n\)时成立，即
+					                        \begin{align*}
+						                        A_{\alpha_{1}}\cup\left(\bigcap\nolimits_{\beta\in\mathsf{B}_{n}}B_{\beta}\right)=\bigcap\nolimits_{(\alpha,\beta)\in\{\alpha_{1}\}\times\mathsf{B}_{n}}A_{\alpha}\cup B_{\beta}
+					                        \end{align*}
+					                        则由分配率\eqref{eq:1-12}，
+					                        \begin{align*}
+						                          & A_{\alpha_{1}}\cup\left(\bigcap\nolimits_{\beta\in\mathsf{B}_{n+1}}B_{\beta}\right)                                                                            \\
+						                        = & A_{\alpha_{1}}\cup\left(\left(\bigcap\nolimits_{\beta\in\mathsf{B}_{n}}B_{\beta}\right)\cap B_{\beta_{n+1}}\right)                                             \\
+						                        = & \left(A_{\alpha_{1}}\cup\left(\bigcap\nolimits_{\beta\in\mathsf{B}_{n}}B_{\beta}\right)\right)\cap\left(A_{\alpha_{1}}\cup B_{\beta_{n+1}}\right)              \\
+						                        = & \left(\bigcap\nolimits_{(\alpha,\beta)\in\{\alpha_{1}\}\times\mathsf{B}_{n}}A_{\alpha}\cup B_{\beta}\right)\cap\left(A_{\alpha_{1}}\cup B_{\beta_{n+1}}\right) \\
+						                        = & \bigcap\nolimits_{(\alpha,\beta)\in\{\alpha_{1}\}\times\mathsf{B}_{n+1}}A_{\alpha}\cup B_{\beta}
+					                        \end{align*}
+				                  \end{itemize}
+				                  于是，
+				                  \begin{align*}
+					                  A_{\alpha_{1}}\cup\left(\bigcap\nolimits_{\beta\in\mathsf{B}}B_{\beta}\right)=\bigcap\nolimits_{(\alpha,\beta)\in\{\alpha_{1}\}\times\mathsf{B}}A_{\alpha}\cup B_{\beta}
+				                  \end{align*}
+				            \item 若\(n_{a}\leq n\)时成立，即
+				                  \begin{align*}
+					                  \left(\bigcap\nolimits_{\alpha\in\mathsf{A}_{n}}A_{\alpha}\right)\cup\left(\bigcap\nolimits_{\beta\in\mathsf{B}}B_{\beta}\right)=\bigcap\nolimits_{(\alpha,\beta)\in\mathsf{A}_{n}\times\mathsf{B}}A_{\alpha}\cup B_{\beta}
+				                  \end{align*}
+				                  则当\(n_{a}=n+1\)时，由并集交换律
+				                  \eqref{eq:1-8}与分配率\eqref{eq:1-12}，有
+				                  \begin{align*}
+					                    & \left(\bigcap\nolimits_{\alpha\in\mathsf{A}_{n+1}}A_{\alpha}\right)\cup\left(\bigcap\nolimits_{\beta\in\mathsf{B}}B_{\beta}\right)                                                                                                            \\
+					                  = & \left(\left(\bigcap\nolimits_{\alpha\in\mathsf{A}_{n}}A_{\alpha}\right)\cap A_{\alpha_{n+1}}\right)\cup\left(\bigcap\nolimits_{\beta\in\mathsf{B}}B_{\beta}\right)                                                                            \\
+					                  = & \left(\left(\bigcap\nolimits_{\alpha\in\mathsf{A}_{n}}A_{\alpha}\right)\cup\left(\bigcap\nolimits_{\beta\in\mathsf{B}}B_{\beta}\right)\right)\cap\left(A_{\alpha_{n+1}}\cup\left(\bigcap\nolimits_{\beta\in\mathsf{B}}B_{\beta}\right)\right) \\
+					                  = & \left(\bigcap\nolimits_{(\alpha,\beta)\in\mathsf{A}_{n}\times\mathsf{B}}A_{\alpha}\cup B_{\beta}\right)\cap\left(\bigcap\nolimits_{(\alpha,\beta)\in\{\alpha_{n+1}\}\times\mathsf{B}}A_{\alpha}\cup B_{\beta}\right)                          \\
+					                  = & \bigcap\nolimits_{(\alpha,\beta)\in(\mathsf{A}_{n}\times\mathsf{B})\cup(\{\alpha_{n+1}\}\times\mathsf{B})}A_{\alpha}\cup B_{\beta}                                                                                                            \\
+					                  = & \bigcap\nolimits_{(\alpha,\beta)\in\mathsf{A}_{n+1}\times\mathsf{B}}A_{\alpha}\cup B_{\beta}
+				                  \end{align*}
+			            \end{itemize}
+			            故
+			            \begin{align}
+				            \left(\bigcap\nolimits_{\alpha\in\mathsf{A}}A_{\alpha}\right)\cup\left(\bigcap\nolimits_{\beta\in\mathsf{B}}B_{\beta}\right)=\bigcap\nolimits_{(\alpha,\beta)\in\mathsf{A}\times\mathsf{B}}A_{\alpha}\cup B_{\beta} \label{eq:1-17}
+			            \end{align}
+			      \item 再证交集分配并集：同理，由数学归纳法，互换所有交集与并
+			            集，并由并集的交换律\eqref{eq:1-9}与结合律
+			            \eqref{eq:1-11}，有
+			            \begin{align}
+				            \left(\bigcup\nolimits_{\alpha\in\mathsf{A}}A_{\alpha}\right)\cap\left(\bigcup\nolimits_{\beta\in\mathsf{B}}B_{\beta}\right)=\bigcup\nolimits_{(\alpha,\beta)\in\mathsf{A}\times\mathsf{B}}A_{\alpha}\cap B_{\beta} \label{eq:1-18}
+			            \end{align}
+		      \end{itemize}
+		\item \emph{德摩根法则(de Morgan's laws)}：
+		      \begin{itemize}
+			      \item 先证交集：对\(n_{a}\)归纳，
+			            \begin{itemize}
+				            \item 当\(n_{a}=1\)时，显然成立：
+				                  \begin{align*}
+					                  \left(\bigcap\nolimits_{\alpha\in\{\alpha_{1}\}}A_{\alpha}\right)^{c}=A_{\alpha_{1}}^{c}=\bigcup\nolimits_{\alpha\in\{\alpha_{1}\}}A_{\alpha}^{c}
+				                  \end{align*}
+				            \item 若当\(n_{a}\leq n\)时成立，即
+				                  \begin{align*}
+					                  \left(\bigcap\nolimits_{\alpha\in\mathsf{A}_{n}}A_{\alpha}\right)^{c}=\bigcup\nolimits_{\alpha\in\mathsf{A}_{n}}A_{\alpha}^{c}
+				                  \end{align*}
+				                  则当\(n_{a}=n+1\)时，有\sidenote[][-30ex]{此处需用到两
+					                  个集合的德摩根法则：
+					                  \begin{proof}
+						                  若\(A\subseteq X\)且\(B\subseteq X\)，
+						                  则由定义，
+						                  \begin{align*}
+							                    & (A\cap B)^{c}                                \\
+							                  = & X\setminus(A\cap B)                          \\
+							                  = & \{x\in X;x\notin(A\cap B)\}                  \\
+							                  = & \{x\in X;\lnot(x\in(A\cap B))\}              \\
+							                  = & \{x\in X;\lnot((x\in A)\land(x\in B))\}      \\
+							                  = & \{x\in X;\lnot(x\in A)\lor\lnot(x\in B)\}    \\
+							                  = & \{x\in X;((x\notin A)\lor(x\notin B))\}      \\
+							                  = & \{x\in X;(x\notin A)\lor(x\notin B)\}        \\
+							                  = & \{x\in X;x\notin A\}\cup\{x\in X;x\notin B\} \\
+							                  = & (X\setminus A)\cup(X\setminus B)             \\
+							                  = & A^{c}\cup B^{c}
+						                  \end{align*}
+					                  \end{proof}
+				                  }
+				                  \begin{align*}
+					                    & \left(\bigcap\nolimits_{\alpha\in\mathsf{A}_{n+1}}A_{\alpha}\right)^{c}                                 \\
+					                  = & \left(\left(\bigcap\nolimits_{\alpha\in\mathsf{A}_{n}}A_{\alpha}\right)\cap A_{\alpha_{n+1}}\right)^{c} \\
+					                  = & \left(\bigcap\nolimits_{\alpha\in\mathsf{A}_{n}}A_{\alpha}\right)^{c}\cup A_{\alpha_{n+1}}^{c}          \\
+					                  = & \left(\bigcup\nolimits_{\alpha\in\mathsf{A}_{n}}A_{\alpha}^{c}\right)\cup A_{\alpha_{n+1}}^{c}          \\
+					                  = & \bigcup\nolimits_{\alpha\in\mathsf{A}_{n+1}}A_{\alpha}^{c}
+				                  \end{align*}
+			            \end{itemize}
+			            故
+			            \begin{align}
+				            \left(\bigcap\nolimits_{\alpha\in\mathsf{A}}A_{\alpha}\right)^{c}=\bigcup\nolimits_{\alpha\in\mathsf{A}}A_{\alpha}^{c} \label{eq:1-19}
+			            \end{align}
+			      \item 再证并集：同理，互换所有交集与并集，有
+			            \begin{align}
+				            \left(\bigcup\nolimits_{\alpha\in\mathsf{A}}A_{\alpha}\right)^{c}=\bigcap\nolimits_{\alpha\in\mathsf{A}}A_{\alpha}^{c} \label{eq:1-20}
+			            \end{align}
+		      \end{itemize}
+	\end{enumerate}
+\end{newproof}
+
+\problem{1-2-4}{笛卡尔积一般无交换律}
+
+\begin{newproof}
+	分两部分：
+	\begin{itemize}
+		\item \(\Leftarrow\)：变量代换
+		      \begin{align*}
+			                       & X\times Y \\
+			      \overset{X=Y}{=} & Y\times Y \\
+			      \overset{Y=X}{=} & Y\times X
+		      \end{align*}
+		\item \(\Rightarrow\)：反证法。假设\(X\neq Y\)，不妨设\(\exists x\in
+		      X:x\notin Y\)，则：
+		      \begin{align*}
+			                                              & \forall y\in Y     \\
+			      \implies                                & (x,y)\in X\times Y \\
+			      \overset{X\times Y=Y\times X}{\implies} & (x,y)\in Y\times X \\
+			      \implies                                & x\in Y
+		      \end{align*}
+		      矛盾。
+	\end{itemize}
+	综上，
+	\begin{align}
+		X\times Y=Y\times X\iff X=Y
+	\end{align}
+\end{newproof}
+
+\problem{1-2-5}{补集性质}
+
+\begin{newproof}
+	\(\)
+	\begin{enumerate}[label=(\alph{*})]
+		\item 由定义：
+		      \begin{align*}
+			        & (A^{c})^{c}                                       \\
+			      = & X\setminus(X\setminus A)                          \\
+			      = & \{x\in X;x\notin(X\setminus A)\}                  \\
+			      = & \{x\in X;\lnot(x\in(X\setminus A))\}              \\
+			      = & \{x\in X;\lnot(x\in X\land\lnot(x\in A)))\}       \\
+			      = & \{x\in X;\lnot(x\in X)\lor\lnot(\lnot(x\in A)))\} \\
+			      = & \{x\in X;\lnot(\lnot(x\in A)))\}                  \\
+			      = & \{x\in X;x\in A\}                                 \\
+			      = & A
+		      \end{align*}
+		\item 由定义：
+		      \begin{align*}
+			        & A\cap A^{c}                               \\
+			      = & \{x\in X;x\in A\}\cap\{x\in X;x\notin A\} \\
+			      = & \{x\in X;x\in A\land x\notin A\}          \\
+			      = & \emptyset
+		      \end{align*}
+		\item 由德摩根法则\eqref{eq:1-19}：
+		      \begin{align*}
+			        & A\cup A^{c}                \\
+			      = & (A^{c}\cap(A^{c})^{c})^{c} \\
+			      = & (A^{c}\cap A)^{c}          \\
+			      = & (A\cap A^{c})^{c}          \\
+			      = & \emptyset^{c}              \\
+			      = & X
+		      \end{align*}
+		\item 由德摩根法则\eqref{eq:1-19}：
+		      \begin{align*}
+			        & (A^{c}\cup B)\cap(A\cap B^{c})     \\
+			      = & (A\cap B^{c})^{c}\cap(A\cap B^{c}) \\
+			      = & \emptyset
+		      \end{align*}
+		\item 由德摩根法则\eqref{eq:1-19}：
+		      \begin{align*}
+			        & (A^{c}\cup B)\cup(A\cap B^{c})     \\
+			      = & (A\cap B^{c})^{c}\cup(A\cap B^{c}) \\
+			      = & X
+		      \end{align*}
+		\item 由分配率\eqref{eq:1-18}：
+		      \begin{align*}
+			        & (A^{c}\cup B^{c})\cap(A\cup B)                                   \\
+			      = & (A^{c}\cap A)\cup(A^{c}\cap B)\cup(B^{c}\cap A)\cup(B^{c}\cap B) \\
+			      = & (A^{c}\cap B)\cup(B^{c}\cap A)                                   \\
+			      = & (B\setminus A)\cup(A\setminus B)
+		      \end{align*}
+		\item 由德摩根法则\eqref{eq:1-19}：
+		      \begin{align*}
+			        & (A^{c}\cup B^{c})\cap(A\cap B) \\
+			      = & (A\cap B)^{c}\cap(A\cap B)     \\
+			      = & \emptyset
+		      \end{align*}
+	\end{enumerate}
+\end{newproof}
+
+\problem{1-2-6}{集合族性质}
+
+\begin{newproof}
+	由定义：
+	\begin{itemize}
+		\item 先证\(\bigcup_{A\in\mathcal{P}(X)}A=X\)：
+		      \begin{itemize}
+			      \item \(\subseteq\)：
+			            \begin{align*}
+				                     & \forall x\in\bigcup_{A\in\mathcal{P}(X)}A\iff \exists A_{x}\subseteq X:x\in A_{x}\Rightarrow x\in X \\
+				            \implies & \bigcup_{A\in\mathcal{P}(X)}A\subseteq X
+			            \end{align*}
+			      \item \(\supseteq\)：\(\forall x\in X\)，构造\(A_{x}:=\{x\}\)，
+			            则
+			            \begin{align*}
+				                     & A_{x}\subseteq X\land A_{x}\in\mathcal{P}(X)\Rightarrow x\in\bigcup_{A\in\mathcal{P}(X)}A \\
+				            \implies & X\subseteq\bigcup_{A\in\mathcal{P}(X)}A
+			            \end{align*}
+		      \end{itemize}
+		\item 再证\(\bigcap\nolimits_{A\in\mathcal{P}(X)}A=\emptyset\)：假设\(\exists
+		      x\in\bigcap\nolimits_{A\in\mathcal{P}(X)}A\)，则\(\forall
+		      A\in\mathcal{P}(X):x\in A\)；但
+		      \(\emptyset\subseteq\mathcal{P}(X)\Rightarrow x\in\emptyset\)，矛
+		      盾。
+	\end{itemize}
+\end{newproof}
+
+\problem{1-2-7}{子集叉积性质}
+
+\begin{newproof}
+	由定义：
+	\begin{enumerate}[label=(\alph{*})]
+		\item 由已知，\(A\times B\neq\emptyset\Rightarrow A\neq\emptyset\land
+		      B\neq\emptyset\)，
+		      \begin{itemize}
+			      \item \(\Rightarrow\)：\(\forall a\in A, b\in B:(a,b)\in
+			            A\times B\)，有
+			            \begin{align*}
+				                     & A\times B\subseteq X\times Y      \\
+				            \implies & (a,b)\in X\times Y                \\
+				            \implies & a\in X\land b\in Y                \\
+				            \implies & (A\subseteq X)\land(B\subseteq Y)
+			            \end{align*}
+			      \item \(\Leftarrow\)：\(\forall(a,b)\in A\times B:a\in A\land
+			            b\in B\)，有
+			            \begin{align*}
+				                     & (A\subseteq X)\land(B\subseteq Y) \\
+				            \implies & a\in X\land b\in Y                \\
+				            \implies & (a,b)\in X\times Y                \\
+				            \implies & A\times B\subseteq X\times Y
+			            \end{align*}
+		      \end{itemize}
+		      故
+		      \begin{align}
+			      A\times B\subseteq X\times Y\iff(A\subseteq X)\land(B\subseteq Y)
+		      \end{align}
+		\item 互相包含：
+		      \begin{itemize}
+			      \item \(\subseteq\)：
+			      \item \(\supseteq\)：
+		      \end{itemize}
+		      故
+		      \begin{align}
+			      (X\times Y)\cup(A\times Y)=(X\cup A)\times Y
+		      \end{align}
+		\item 互相包含：
+		      \begin{itemize}
+			      \item \(\subseteq\)：
+			      \item \(\supseteq\)：
+		      \end{itemize}
+		      故
+		      \begin{align}
+			      (X\times Y)\cap(A\times B)=(X\cap A)\times(Y\cap B)
+		      \end{align}
+		\item 互相包含：
+		      \begin{itemize}
+			      \item \(\subseteq\)：
+			      \item \(\supseteq\)：
+		      \end{itemize}
+		      故
+		      \begin{align}
+			      (X\times Y)\setminus(A\times B)=((X\setminus A)\times Y)\cup(X\times(Y\setminus B))
+		      \end{align}
+	\end{enumerate}
+\end{newproof}
+
+\problem{1-2-8}{集合族叉积性质}
+
+\begin{newproof}
+
+\end{newproof}
+
+\end{document}
