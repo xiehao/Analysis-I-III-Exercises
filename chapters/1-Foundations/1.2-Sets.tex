@@ -645,7 +645,71 @@
 \problem{1-2-8}{集合族叉积性质}
 
 \begin{newproof}
-
+	不妨令\(\mathsf{A}\)与\(\mathsf{B}\)中的元素个数分别为\(n_{a}\)与\(n_{b}\)，
+	且\(n_{a},n_{b}\in\mathbb{N}\)；此外，为简化符号，令
+	\(\mathsf{A}_{n}:=\{\alpha_{1},\dots,\alpha_{n}\}\)且
+	\(\mathsf{B}_{n}:=\{\beta_{1},\dots,\beta_{n}\}\)：
+	\begin{enumerate}[label=(\alph{*})]
+		\item 对\(n_{a}\)归纳：
+		      \begin{itemize}
+			      \item 当\(n_{a}=1\)时，对\(n_{b}\)归纳：
+			            \begin{itemize}
+				            \item 当\(n_{b}=1\)时，显然成立，即
+				                  \begin{align*}
+					                    & \left(\bigcap\nolimits_{\alpha\in\{\alpha_{1}\}}A_{\alpha}\right)\times\left(\bigcap\nolimits_{\beta\in\{\beta_{1}\}}B_{\beta}\right) \\
+					                  = & A_{\alpha_{1}}\times B_{\beta_{1}}                                                                                                    \\
+					                  = & \bigcap\nolimits_{(\alpha,\beta)\in(\{\alpha_{1}\}\times\{\beta_1\})}A_{\alpha}\times B_{\beta}
+				                  \end{align*}
+				            \item 若当\(n_{b}\leq n\)时成立，即
+				                  \begin{align*}
+					                  \left(\bigcap\nolimits_{\alpha\in\{\alpha_{1}\}}A_{\alpha}\right)\times\left(\bigcap\nolimits_{\beta\in\mathsf{B}_{n}}B_{\beta}\right)
+					                  =\bigcap\nolimits_{(\alpha,\beta)\in(\{\alpha_{1}\}\times\mathsf{B}_{n})}A_{\alpha}\times B_{\beta}
+				                  \end{align*}
+				                  则当\(n_{b}=n+1\)时，由\eqref{eq:1-25}：
+				                  \begin{align*}
+					                    & \left(\bigcap\nolimits_{\alpha\in\{\alpha_{1}\}}A_{\alpha}\right)\times\left(\bigcap\nolimits_{\beta\in\mathsf{B}_{n+1}}B_{\beta}\right)                                \\
+					                  = & \left(\bigcap\nolimits_{\alpha\in\{\alpha_{1}\}}A_{\alpha}\right)\times\left(\left(\bigcap\nolimits_{\beta\in\mathsf{B}_{n}}B_{\beta}\right)\cap B_{\beta_{n+1}}\right) \\
+					                  = & \left(\left(\bigcap\nolimits_{\alpha\in\{\alpha_{1}\}}A_{\alpha}\right)\times\left(\bigcap\nolimits_{\beta\in\mathsf{B}_{n}}B_{\beta}\right)\right)
+					                  \cap\left(\left(\bigcap\nolimits_{\alpha\in\{\alpha_{1}\}}A_{\alpha}\right)\times B_{\beta_{n+1}}\right)                                                                    \\
+					                  = & \left(\bigcap\nolimits_{(\alpha,\beta)\in(\{\alpha_{1}\}\times\mathsf{B}_{n})}A_{\alpha}\times B_{\beta}\right)
+					                  \cap\left(A_{\alpha_{1}}\times B_{\beta_{n+1}}\right)                                                                                                                       \\
+					                  = & \bigcap\nolimits_{(\alpha,\beta)\in(\{\alpha_{1}\}\times\mathsf{B}_{n+1})}A_{\alpha}\times B_{\beta}
+				                  \end{align*}
+			            \end{itemize}
+			            于是，
+			            \begin{align*}
+				            \left(\bigcap\nolimits_{\alpha\in\{\alpha_{1}\}}A_{\alpha}\right)\times\left(\bigcap\nolimits_{\beta\in\mathsf{B}}B_{\beta}\right)
+				            =\bigcap\nolimits_{(\alpha,\beta)\in(\{\alpha_{1}\}\times\mathsf{B})}A_{\alpha}\times B_{\beta}
+			            \end{align*}
+			      \item 若当\(n_{a}\leq n\)时成立，即
+			            \begin{align*}
+				            \left(\bigcap\nolimits_{\alpha\in\mathsf{A}_{n}}A_{\alpha}\right)\times\left(\bigcap\nolimits_{\beta\in\mathsf{B}}B_{\beta}\right)
+				            =\bigcap\nolimits_{(\alpha,\beta)\in(\mathsf{A}_{n}\times\mathsf{B})}A_{\alpha}\times B_{\beta}
+			            \end{align*}
+			            则当\(n_{a}=n+1\)时，
+			            \begin{align*}
+				              & \left(\bigcap\nolimits_{\alpha\in\mathsf{A}_{n+1}}A_{\alpha}\right)\times\left(\bigcap\nolimits_{\beta\in\mathsf{B}}B_{\beta}\right)                                 \\
+				            = & \left(\left(\bigcap\nolimits_{\alpha\in\mathsf{A}_{n}}A_{\alpha}\right)\cap A_{\alpha_{n+1}}\right)\times\left(\bigcap\nolimits_{\beta\in\mathsf{B}}B_{\beta}\right) \\
+				            = & \left(\left(\bigcap\nolimits_{\alpha\in\mathsf{A}_{n}}A_{\alpha}\right)\times\left(\bigcap\nolimits_{\beta\in\mathsf{B}}B_{\beta}\right)\right)
+				            \cap\left(A_{\alpha_{n+1}}\times\left(\bigcap\nolimits_{\beta\in\mathsf{B}}B_{\beta}\right)\right)                                                                       \\
+				            = & \left(\bigcap\nolimits_{(\alpha,\beta)\in(\mathsf{A}_{n}\times\mathsf{B})}A_{\alpha}\times B_{\beta}\right)
+				            \cap\bigcap\nolimits_{(\alpha,\beta)\in(\{\alpha_{n+1}\}\times\mathsf{B})}A_{\alpha}\times B_{\beta}                                                                     \\
+				            = & \bigcap\nolimits_{(\alpha,\beta)\in(\mathsf{A}_{n}\times\mathsf{B})\cup(\{\alpha_{n+1}\}\times\mathsf{B})}A_{\alpha}\times B_{\beta}                                 \\
+				            = & \bigcap\nolimits_{(\alpha,\beta)\in(\mathsf{A}_{n+1}\times\mathsf{B})}A_{\alpha}\times B_{\beta}
+			            \end{align*}
+		      \end{itemize}
+		      故
+		      \begin{align}
+			      \left(\bigcap\nolimits_{\alpha\in\mathsf{A}}A_{\alpha}\right)\times\left(\bigcap\nolimits_{\beta\in\mathsf{B}}B_{\beta}\right)
+			      =\bigcap\nolimits_{(\alpha,\beta)\in(\mathsf{A}\times\mathsf{B})}A_{\alpha}\times B_{\beta} \label{eq:1-27}
+		      \end{align}
+		\item 并集与上述过程相同，只需将所有交集换为并集，并由\eqref{eq:1-24}
+		      有：
+		      \begin{align}
+			      \left(\bigcup\nolimits_{\alpha\in\mathsf{A}}A_{\alpha}\right)\times\left(\bigcup\nolimits_{\beta\in\mathsf{B}}B_{\beta}\right)
+			      =\bigcup\nolimits_{(\alpha,\beta)\in(\mathsf{A}\times\mathsf{B})}A_{\alpha}\times B_{\beta} \label{eq:1-28}
+		      \end{align}
+	\end{enumerate}
 \end{newproof}
 
 \end{document}
