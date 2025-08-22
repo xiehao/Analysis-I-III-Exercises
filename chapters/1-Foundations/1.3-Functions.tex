@@ -1,0 +1,95 @@
+\documentclass[../../main.tex]{subfiles}
+
+\begin{document}
+
+\section{函数}
+\label{sec:functions}
+
+\problem{1-3-1}{双射的传递性}
+
+\begin{newproof}
+    \(\)
+	\begin{itemize}
+		\item \(\text{双射}\iff\text{满射}\land\text{单射}\)
+		      \begin{itemize}
+			      \item 由满射定义，若\(f:X\to Y\)与\(g:Y\to V\)均满射，则
+			            \begin{align*}
+				                                           & \forall v\in V          \\
+				            \overset{g\text{满射}}{\implies} & \exists y\in Y:v=g(y)   \\
+				            \overset{f\text{满射}}{\implies} & \exists x\in X:y=f(x)   \\
+				            \implies                       & v=g(f(x))=(g\circ f)(x)
+			            \end{align*}
+			            即\(g\circ f:X\to V\)满射；
+			      \item 由单射定义，若\(f:X\to Y\)与\(g:Y\to V\)均单射，则\(\forall x,y\in
+			            X\)，
+			            \begin{align*}
+				                                           & g(f(x))=g(f(y)) \\
+				            \overset{g\text{单射}}{\implies} & f(x)=f(y)       \\
+				            \overset{f\text{单射}}{\implies} & x=y
+			            \end{align*}
+			            即\(g\circ f:X\to V\)单射；
+		      \end{itemize}
+              综上，\(g\circ f:X\to V\)双射。
+		\item 由反函数定义，
+		      \begin{itemize}
+			      \item 一方面，
+			            \begin{align*}
+				              & (g\circ f)\circ(f^{-1}\circ g^{-1}) \\
+				            = & g\circ(f\circ f^{-1})\circ g^{-1}   \\
+				            = & g\circ\text{id}_{Y}\circ g^{-1}     \\
+				            = & g\circ g^{-1}                       \\
+				            = & \text{id}_{V}
+			            \end{align*}
+			      \item 另一方面，
+			            \begin{align*}
+				              & (f^{-1}\circ g^{-1})\circ(g\circ f) \\
+				            = & f^{-1}\circ(g^{-1}\circ g)\circ f   \\
+				            = & f^{-1}\circ\text{id}_{Y}\circ f     \\
+				            = & f^{-1}\circ f                       \\
+				            = & \text{id}_{X}
+			            \end{align*}
+		      \end{itemize}
+		      故
+		      \begin{align}
+			      (g\circ f)^{-1}=f^{-1}\circ g^{-1} \label{eq:1-30}
+		      \end{align}
+	\end{itemize}
+\end{newproof}
+
+\problem{1-3-2}{}
+
+\begin{newproof}
+
+\end{newproof}
+
+\problem{1-3-3}{}
+
+\begin{newproof}
+
+\end{newproof}
+
+\problem{1-3-4}{}
+
+\begin{newproof}
+
+\end{newproof}
+
+\problem{1-3-5}{}
+
+\begin{newproof}
+
+\end{newproof}
+
+\problem{1-3-6}{}
+
+\begin{newproof}
+
+\end{newproof}
+
+\problem{1-3-7}{}
+
+\begin{newproof}
+
+\end{newproof}
+
+\end{document}
