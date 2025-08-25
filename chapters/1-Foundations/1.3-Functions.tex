@@ -5,10 +5,9 @@
 \section{函数}
 \label{sec:functions}
 
-\problem{1-3-1}{双射的传递性}
+\problem{1-3-1}{定理3.6：双射的传递性与逆}
 
 \begin{newproof}
-    \(\)
 	\begin{itemize}
 		\item \(\text{双射}\iff\text{满射}\land\text{单射}\)
 		      \begin{itemize}
@@ -29,7 +28,7 @@
 			            \end{align*}
 			            即\(g\circ f:X\to V\)单射；
 		      \end{itemize}
-              综上，\(g\circ f:X\to V\)双射。
+		      综上，\(g\circ f:X\to V\)双射。
 		\item 由反函数定义，
 		      \begin{itemize}
 			      \item 一方面，
@@ -56,10 +55,175 @@
 	\end{itemize}
 \end{newproof}
 
-\problem{1-3-2}{}
+\problem{1-3-2}{定理3.8}
 
 \begin{newproof}
+	\begin{enumerate}[label=(\roman*)]
+		\item \label{enu:1-3-2-1}由定义，
+		      \begin{align*}
+			                                       & \forall y\in f(A)     \\
+			      \implies                         & \exists x\in A:f(x)=y \\
+			      \overset{A\subseteq B}{\implies} & x\in B:f(x)=y         \\
+			      \implies                         & y\in f(B)
+		      \end{align*}
+		      故
+		      \begin{align*}
+			      f(A)\subseteq f(B)
+		      \end{align*}
+		\item \label{enu:1-3-2-2}须证相互包含：
+		      \begin{itemize}
+			      \item \(\subseteq\)：由定义，
+			            \begin{align*}
+				                     & \forall y\in f\left(\bigcup\nolimits_{\alpha}A_{\alpha}\right)                                               \\
+				            \implies & \exists x\in\left(\bigcup\nolimits_{\alpha}A_{\alpha}\right):f(x)=y                                          \\
+				            \implies & \exists \alpha_{x}\in\mathsf{A}:x\in A_{\alpha_{x}}\subseteq\left(\bigcup\nolimits_{\alpha}A_{\alpha}\right) \\
+				            \implies & y\in f(A_{\alpha_{x}})\subseteq\left(\bigcup\nolimits_{\alpha}f(A_{\alpha})\right)
+			            \end{align*}
+			            即，
+			            \begin{align*}
+				            f\left(\bigcup\nolimits_{\alpha}A_{\alpha}\right)\subseteq\left(\bigcup\nolimits_{\alpha}f(A_{\alpha})\right)
+			            \end{align*}
+			      \item \(\supseteq\)：由定义，
+			            \begin{align*}
+				                     & \forall y\in\left(\bigcup\nolimits_{\alpha}f\left(A_{\alpha}\right)\right)                  \\
+				            \implies & \exists\alpha_{x}\in\mathsf{A}:y\in f\left(A_{\alpha_{x}}\right)                            \\
+				            \implies & \exists x\in A_{\alpha_{x}}\subseteq\left(\bigcup\nolimits_{\alpha}A_{\alpha}\right):f(x)=y \\
+				            \implies & y\in f\left(\bigcup\nolimits_{\alpha}A_{\alpha}\right)
+			            \end{align*}
+			            即
+			            \begin{align*}
+				            \left(\bigcup\nolimits_{\alpha}f(A_{\alpha})\right)\subseteq f\left(\bigcup\nolimits_{\alpha}A_{\alpha}\right)
+			            \end{align*}
+		      \end{itemize}
+		      综上，
+		      \begin{align*}
+			      f\left(\bigcup\nolimits_{\alpha}A_{\alpha}\right)=\bigcup\nolimits_{\alpha}f(A_{\alpha})
+		      \end{align*}
+		\item \label{enu:1-3-2-3}由定义，
+		      \begin{align*}
+			               & \forall y\in f\left(\bigcap\nolimits_{\alpha}A_{\alpha}\right)      \\
+			      \implies & \exists x\in\left(\bigcap\nolimits_{\alpha}A_{\alpha}\right):f(x)=y \\
+			      \implies & \forall\alpha\in\mathsf{A}:x\in A_{\alpha}\land y\in f(A_{\alpha})  \\
+			      \implies & y\in\left(\bigcap\nolimits_{\alpha}f\left(A_{\alpha}\right)\right)
+		      \end{align*}
+		      故
+		      \begin{align*}
+			      f\left(\bigcap\nolimits_{\alpha}A_{\alpha}\right)\subseteq\left(\bigcap\nolimits_{\alpha}f\left(A_{\alpha}\right)\right)
+		      \end{align*}
+		      若\(f\)不可逆，则上述包含关系应为真包含\sidenote{
+			      构造下列集合与函数：
+			      \begin{align*}
+				      \begin{cases}
+					      \mathsf{A^{*}}:=\{1,2\}                   \\
+					      X^{*}:=\{x_{1},x_{2};x_{1}\neq x_{2}\}    \\
+					      Y^{*}:=\{y_{0}\}                          \\
+					      A_{i}:=\{x_{i}\},\quad i\in\mathsf{A^{*}} \\
+					      f^{*}:X^{*}\to Y^{*},\quad f^{*}(x_{1})=f^{*}(x_{2})=y_{0}
+				      \end{cases}
+			      \end{align*}
+			      则显然有
+			      \begin{align*}
+				      \begin{cases}
+					      f^{*}\left(\bigcap\nolimits_{\alpha\in\mathsf{A}}A_{\alpha}\right)=f^{*}(\emptyset)=\emptyset \\
+					      \bigcap\nolimits_{\alpha\in\mathsf{A}}f^{*}\left(A_{\alpha}\right)=Y^{*}
+				      \end{cases}
+			      \end{align*}
+		      }；
+		\item \label{enu:1-3-2-4}由定义，
+		      \begin{align*}
+			               & \forall y\in f(X)\setminus f(A)                         \\
+			      \implies & y\in f(X)\land y\notin f(A)                             \\
+			      \implies & (\exists x\in X:f(x)=y)\land(\forall x\in A:f(x)\neq y) \\
+			      \implies & x\in X\setminus A:f(x)=y                                \\
+			      \implies & y\in f(X\setminus A)=f\left(A^{c}\right)
+		      \end{align*}
+		      故
+		      \begin{align*}
+			      f\left(A^{c}\right)\supseteq f(X)\setminus f(A)=\left(f(A)\right)^{c}
+		      \end{align*}
+		      若\(f\)不可逆，则上述包含关系应为真包含\sidenote{
+			      构造下列集合与函数：
+			      \begin{align*}
+				      \begin{cases}
+					      \mathsf{A^{*}}:=\{0,1,2\}                                              \\
+					      X^{*}:=\{x_{0},x_{1},x_{2};x_{i}\neq x_{j}\land i,j\in\mathsf{A^{*}}\} \\
+					      Y^{*}:=\{y_{0},y_{1};y_{0}\neq y_{1}\}                                 \\
+					      A:=\{x_{1}\}                                                           \\
+					      f^{*}:X^{*}\to Y^{*},\;
+					      \begin{cases}
+						      f^{*}(x_{0})=y_{0} \\
+						      f^{*}(x_{1})=f^{*}(x_{2})=y_{1}
+					      \end{cases}
+				      \end{cases}
+			      \end{align*}
+			      则显然有
+			      \begin{align*}
+				      \begin{cases}
+					      f^{*}\left(A^{c}\right)=\{y_{0},y_{1}\} \\
+					      \left(f^{*}(A)\right)^{c}=\{y_{0}\}
+				      \end{cases}
+			      \end{align*}
+		      }；
+	\end{enumerate}
 
+	\begin{enumerate}[label=(\roman*\(^{\prime}\))]
+		\item 由\ref{enu:1-3-2-1}显然成立；
+		\item 由\ref{enu:1-3-2-2}显然成立；
+		\item 须证相互包含：
+		      \begin{itemize}
+			      \item \(\subseteq\)：由\ref{enu:1-3-2-3}显然成立；
+			      \item \(\supseteq\)：由定义，\(f\)可逆，即双射，
+			            \begin{align*}
+				                     & \forall x\in\left(\bigcap\nolimits_{\alpha}f^{-1}\left(A'_{\alpha}\right)\right) \\
+				            \implies & \forall\alpha\in\mathsf{A}:x\in f^{-1}(A'_{\alpha})                              \\
+				            \implies & \exists!y\in A'_{\alpha}:f(x)=y                                                  \\
+				            \implies & y\in\bigcap\nolimits_{\alpha}A'_{\alpha}                                         \\
+				            \implies & x\in f^{-1}\left(\bigcap\nolimits_{\alpha}A'_{\alpha}\right)
+			            \end{align*}
+			            则
+			            \begin{align*}
+				            \left(\bigcap\nolimits_{\alpha}f^{-1}\left(A'_{\alpha}\right)\right)\subseteq
+				            f^{-1}\left(\bigcap\nolimits_{\alpha}A'_{\alpha}\right)
+			            \end{align*}
+		      \end{itemize}
+		      故
+		      \begin{align*}
+			      f^{-1}\left(\bigcap\nolimits_{\alpha}A'_{\alpha}\right)
+			      =\bigcap\nolimits_{\alpha}f^{-1}\left(A'_{\alpha}\right)
+		      \end{align*}
+		\item 须证相互包含：
+		      \begin{itemize}
+			      \item \(\subseteq\)：由定义，
+			            \begin{align*}
+				                     & \forall x\in f^{-1}\left(A'^{c}\right)\subseteq f^{-1}(X)                            \\
+				            \implies & \exists! y\in A'^{c}:f(x)=y\notin A'                                                 \\
+				            \implies & x\notin f^{-1}\left(A'\right)                                                        \\
+				            \implies & x\in f^{-1}(X)\setminus f^{-1}\left(A'\right)=\left(f^{-1}\left(A'\right)\right)^{c}
+			            \end{align*}
+			            则
+			            \begin{align*}
+				            f^{-1}\left(A'^{c}\right)\subseteq\left(f^{-1}\left(A'\right)\right)^{c}
+			            \end{align*}
+			      \item \(\supseteq\)：由\ref{enu:1-3-2-4}显然成立；
+		      \end{itemize}
+		      故
+		      \begin{align*}
+			      f^{-1}\left(A'^{c}\right)=\left(f^{-1}\left(A'\right)\right)^{c}
+		      \end{align*}
+	\end{enumerate}
+	最后证集合版本的\((g\circ f)^{-1}=f^{-1}\circ g^{-1}\)：由定义，
+	\begin{align*}
+		     & \forall x\in (g\circ f)^{-1}(V)             \\
+		\iff & \exists v\in V:(g\circ f)^{-1}(v)=x         \\
+		\iff & (g\circ f)(x)=g(f(x))=v                     \\
+		\iff & f(x)=g^{-1}(v)                              \\
+		\iff & x=f^{-1}(g^{-1}(v))=(f^{-1}\circ g^{-1})(v) \\
+		\iff & x\in (f^{-1}\circ g^{-1})(V)
+	\end{align*}
+	故
+	\begin{align*}
+		(g\circ f)^{-1}(V)=(f^{-1}\circ g^{-1})(V)
+	\end{align*}
 \end{newproof}
 
 \problem{1-3-3}{}
