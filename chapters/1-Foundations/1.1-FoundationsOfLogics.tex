@@ -5,15 +5,25 @@
 \section{数理逻辑基础}
 \label{sec:foundations-of-logics}
 
-\problem{1-1-1}{辛普森一家}
-
+\problem{1-1-1}{Simpson一家}
+“今晚Simpson一家要来做客，”Maud Flanders宣布道。“全家人？——Homer、Marge和他们的
+三个孩子Bart、Lisa和Maggie？”Ned Flanders沮丧地问。从不放过任何机会刺激丈夫逻辑
+思维的Maud回答：“我这么说明吧：
+\begin{enumerate}
+	\item 如果Homer来，他一定会带Marge一起来；
+	\item Maggie和Lisa至少有一个孩子会来；
+	\item Marge和Bart只会来其中一个，不会同时来；
+	\item Bart和Lisa要么一起来，要么都不来；
+	\item 如果Maggie来，那么Lisa和Homer也会来。
+\end{enumerate}
+现在你知道今晚谁会来了。”请推理究竟谁来拜访？
 \begin{newproof}
-	对Homer、Marggie、Bart、Marge、Lisa等5人，令：
+	对Homer、Maggie、Bart、Marge、Lisa等5人，令：
 	\begin{align*}
-		A & :=\text{Homer出席}   \\
-		B & :=\text{Marggie出席} \\
-		C & :=\text{Bart出席}    \\
-		D & :=\text{Marge出席}   \\
+		A & :=\text{Homer出席}  \\
+		B & :=\text{Maggie出席} \\
+		C & :=\text{Bart出席}   \\
+		D & :=\text{Marge出席}  \\
 		E & :=\text{Lisa出席}
 	\end{align*}
 	则已知条件可转换为：
@@ -41,8 +51,10 @@
 	综上，\(C\)与\(E\)为真，其余为假，即只有Bart与Lisa出席。
 \end{newproof}
 
-\problem{1-1-2}{德古拉伯爵的书}
-
+\problem{1-1-2}{Dracula伯爵的书}
+在Dracula伯爵的图书馆中，没有两本书的单词数量完全相同。书籍的总数大于所有书中单
+词的总数。这些陈述足以确定Dracula伯爵图书馆中至少一本书的内容。这本书里的内容是
+什么？
 \begin{newproof}
 	令\(N\)为书数目，\(n_k\geq0\)为第\(k\)本书的字数，其中
 	\(k\in\{1,2,\dots,N\}\)，由\(\forall i,j\in\{1,2,\dots,N\}:n_{i}\neq

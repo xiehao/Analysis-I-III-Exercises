@@ -6,7 +6,10 @@
 \label{sec:functions}
 
 \problem{1-3-1}{定理3.6：双射的传递性与逆}
-
+求证：若\(f:X\to Y\)与\(g:Y\to V\)均为双射，则\(g\circ f:X\to V\)为双射，且
+\[
+	(g\circ f)^{-1}=f^{-1}\circ g^{-1}
+\]
 \begin{newproof}
 	\begin{itemize}
 		\item \(\text{双射}\iff\text{满射}\land\text{单射}\)
@@ -55,8 +58,31 @@
 	\end{itemize}
 \end{newproof}
 
-\problem{1-3-2}{定理3.8}
-
+\problem{1-3-2}{定理3.8：集合值函数的性质}
+求证：如下集合值函数的性质可由普通函数\(f\)导出：
+\begin{enumerate}[label=(\roman*)]
+	\item \(A\subseteq B\subseteq X\implies f(A)\subseteq f(B)\)；
+	\item \(A_{\alpha}\subseteq X\quad\forall\alpha\in\mathsf{A}\implies
+	      f\left(\bigcup\nolimits_{\alpha}A_{\alpha}\right)=\bigcup\nolimits_{\alpha}f(A_{\alpha})\)；
+	\item \(A_{\alpha}\subseteq X\quad\forall\alpha\in\mathsf{A}\implies
+	      f\left(\bigcap\nolimits_{\alpha}A_{\alpha}\right)\subseteq\bigcap\nolimits_{\alpha}f(A_{\alpha})\)；
+	\item \(A\subseteq X\implies f\left(A^{c}\right)\supseteq f(X)\setminus
+	      f(A)\)；
+\end{enumerate}
+\begin{enumerate}[label=(\roman*\(^{\prime}\))]
+	\item \(A^{\prime}\subseteq B^{\prime}\subseteq Y\implies
+	      f^{-1}(A^{\prime})\subseteq f^{-1}(B^{\prime})\)；
+	\item \(A^{\prime}_{\alpha}\subseteq
+	      Y\quad\forall\alpha\in\mathsf{A}\implies
+	      f^{-1}\left(\bigcup\nolimits_{\alpha}A^{\prime}_{\alpha}\right)=\bigcup\nolimits_{\alpha}f^{-1}(A^{\prime}_{\alpha})\)；
+	\item \(A^{\prime}_{\alpha}\subseteq
+	      Y\quad\forall\alpha\in\mathsf{A}\implies
+	      f^{-1}\left(\bigcap\nolimits_{\alpha}A^{\prime}_{\alpha}\right)=\bigcap\nolimits_{\alpha}f^{-1}(A^{\prime}_{\alpha})\)；
+	\item \(A^{\prime}\subseteq Y\implies f^{-1}\left(A^{\prime
+		      c}\right)=\left(f^{-1}(A^{\prime})\right)^{c}\)；
+\end{enumerate}
+且若\(g:Y\to V\)为另一个函数，则\((g\circ f)^{-1}=f^{-1}\circ g^{-1}\)。同时，上
+述包含关系通常为真包含。
 \begin{newproof}
 	\begin{enumerate}[label=(\roman*)]
 		\item \label{enu:1-3-2-1}由定义，
@@ -226,32 +252,102 @@
 	\end{align*}
 \end{newproof}
 
-\problem{1-3-3}{}
+\problem{1-3-3}{复合函数的单射与满射}
+令\(f:X\to Y\)与\(g:Y\to V\)为函数，求证如下结论：
+\begin{enumerate}[label=(\alph*)]
+	\item 若\(f\)与\(g\)均为单射（满射），则\(g\circ f\)亦然；
+	\item \(f\)为单射\(\iff\exists h:Y\to X\)使得\(h\circ f=\text{id}_{X}\)；
+	\item \(f\)为满射\(\iff\exists h:Y\to X\)使得\(f\circ h=\text{id}_{Y}\)。
+\end{enumerate}
+\begin{newproof}
+	\begin{enumerate}[label=(\alph*)]
+		\item 在\Ref{prob:1-3-1}中已证；
+		\item 分两部分：
+		      \begin{itemize}
+			      \item \(\Leftarrow\)：由定义，\(\forall x_{a},x_{b}\in X\)，
+			            \begin{align*}
+				                                                       & f(x_{a})=f(x_{b})                         \\
+				            \implies                                   & h(f(x_{a}))=h(f(x_{b}))                   \\
+				            \overset{h\circ f=\text{id}_{X}}{\implies} & \text{id}_{X}(x_{a})=\text{id}_{X}(x_{b}) \\
+				            \implies                                   & x_{a}=x_{b}
+			            \end{align*}
+			            则\(f\)为单射；
+			      \item \(\Rightarrow\)：若\(f\)为单射，则\(\forall
+			            y\in\text{im}(f)\)，\(\exists!x:f(x)=y\)，按如下方式构造
+			            函数\(h:Y\to X\)，
+			            \begin{align*}
+				            y\mapsto
+				            \begin{cases}
+					            x,                  & y\in\text{im}(f)    \\
+					            \forall x_{0}\in X, & y\notin\text{im}(f)
+				            \end{cases}
+			            \end{align*}
+			            则对\(\forall x\in X\)，有
+			            \begin{align*}
+				            h(f(x))\overset{f(x)\in\text{im}(f)}{=}x
+			            \end{align*}
+			            即\(h\circ f=\text{id}_{X}\)；
+		      \end{itemize}
+		\item 分两部分：
+		      \begin{itemize}
+			      \item \(\Leftarrow\)：由定义，\(\forall y\in Y\)，令
+			            \(x=h(y)\)，有
+			            \begin{align*}
+				                                                & f(x)             \\
+				            =                                   & f(h(y))          \\
+				            \overset{f\circ h=\text{id}_{Y}}{=} & \text{id}_{Y}(y) \\
+				            =                                   & y
+			            \end{align*}
+			            则\(f\)为满射；
+			      \item \(\Rightarrow\)：若\(f\)为满射，则\(\forall y\in
+			            Y\)，\(\exists x\in X:f(x)=y\)，按如下方式构造函数
+			            \(h:Y\to X\)：
+			            \begin{align*}
+				            y\mapsto x,\quad x\in X\land f(x)=y
+			            \end{align*}
+			            则对\(\forall y\in Y\)，有
+			            \begin{align*}
+				            f(h(y))=f(x)=y
+			            \end{align*}
+			            即\(f\circ h=\text{id}_{Y}\)。
+		      \end{itemize}
+	\end{enumerate}
+\end{newproof}
 
+\problem{1-3-4}{单射函数的性质}
+令\(f:X\to Y\)为函数，求证下列结论等价：
+\begin{enumerate}[label=(\alph*)]
+	\item \(f\)为单射；
+	\item \(f^{-1}\left(f(A)\right)=A,\quad A\subseteq X\)；
+	\item \(f(A\cap B)=f(A)\cap f(B),\quad A,B\subseteq X\)。
+\end{enumerate}
 \begin{newproof}
 
 \end{newproof}
 
-\problem{1-3-4}{}
-
-\begin{newproof}
-
-\end{newproof}
-
-\problem{1-3-5}{}
-
+\problem{1-3-5}{投影的纤维}
+求投影\(\text{pr}_{k}\)的纤维。
 \begin{newproof}
 
 \end{newproof}
 
 \problem{1-3-6}{}
-
+求证：对任意非空集合\(X\)，函数
+\[
+	\mathscr{P}(X)\to\{0,1\}^{X},\quad A\mapsto \chi_{A}
+\]
+为单射。
 \begin{newproof}
 
 \end{newproof}
 
 \problem{1-3-7}{}
-
+令\(f:X\to Y\)为函数，且\(i:A\to X\)为子集\(A\subseteq X\)在\(X\)中的内蕴，求证
+如下结论：
+\begin{enumerate}[label=(\alph*)]
+	\item \(f|A=f\circ i\)；
+	\item \(\left(f|A\right)^{-1}(B)=A\cap f^{-1}(B), B\subseteq Y\)。
+\end{enumerate}
 \begin{newproof}
 
 \end{newproof}

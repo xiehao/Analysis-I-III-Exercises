@@ -6,7 +6,10 @@
 \label{sec:sets}
 
 \problem{1-2-1}{包含的传递性}
-
+令\(X\)、\(Y\)与\(Z\)为集合，求证：
+\[
+	(X\subseteq Y)\land(Y\subseteq Z)\implies X\subseteq Z
+\]
 \begin{newproof}
 	由包含定义，
 	\begin{align*}
@@ -14,15 +17,22 @@
 	\end{align*}
 	故
 	\begin{align}
-		 & (X\subseteq Y)\land(Y\subseteq Z)\implies X\subseteq Z \label{eq:1-7}
+		(X\subseteq Y)\land(Y\subseteq Z)\implies X\subseteq Z \label{eq:1-7}
 	\end{align}
 \end{newproof}
 
-\problem{1-2-2}{命题2.4}
-
+\problem{1-2-2}{验证命题2.4}
+令\(X\)、\(Y\)与\(Z\)为集合的子集，求证如下结论：
+\begin{enumerate}[label=(\roman*)]
+	\item \(X\cup Y=Y\cup X,\;X\cap Y=Y\cap X\)（交换律）
+	\item \(X\cup(Y\cup Z)=(X\cup Y)\cup Z,\;X\cap(Y\cap Z)=(X\cap Y)\cap
+	      Z\)（结合律）
+	\item \(X\cup(Y\cap Z)=(X\cup Y)\cap(X\cup Z),\;X\cap(Y\cup Z)=(X\cap
+	      Y)\cup(X\cap Z)\)（分配率）
+	\item \(X\subseteq Y\iff X\cup Y=Y\iff X\cap Y=X\)
+\end{enumerate}
 \begin{newproof}
-	\(\)
-	\begin{enumerate}[label=(\roman{*})]
+	\begin{enumerate}[label=(\roman*)]
 		\item \emph{交换律}：
 		      \begin{itemize}
 			      \item 先证并集：
@@ -271,14 +281,33 @@
 	\end{enumerate}
 \end{newproof}
 
-\problem{1-2-3}{命题2.7}
-
+\problem{1-2-3}{完整证明命题2.7}
+令\(\{A_{\alpha};\alpha\in\mathsf{A}\}\)与\(\{B_{\beta};\beta\in\mathsf{B}\}\)为
+集合\(X\)的\emph{子集族}，求证如下结论：
+\begin{enumerate}[label=(\roman*)]
+	\item \emph{结合律}
+	      \begin{gather*}
+		      \left(\bigcap\nolimits_{\alpha}A_{\alpha}\right)\cap\left(\bigcap\nolimits_{\beta}B_{\beta}\right)=\bigcap\nolimits_{(\alpha,\beta)}A_{\alpha}\cap B_{\beta} \\
+		      \left(\bigcup\nolimits_{\alpha}A_{\alpha}\right)\cup\left(\bigcup\nolimits_{\beta}B_{\beta}\right)=\bigcup\nolimits_{(\alpha,\beta)}A_{\alpha}\cup B_{\beta}
+	      \end{gather*}
+	\item \emph{分配率}
+	      \begin{gather*}
+		      \left(\bigcap\nolimits_{\alpha}A_{\alpha}\right)\cup\left(\bigcap\nolimits_{\beta}B_{\beta}\right)=\bigcap\nolimits_{(\alpha,\beta)}A_{\alpha}\cup B_{\beta} \\
+		      \left(\bigcup\nolimits_{\alpha}A_{\alpha}\right)\cap\left(\bigcup\nolimits_{\beta}B_{\beta}\right)=\bigcup\nolimits_{(\alpha,\beta)}A_{\alpha}\cap B_{\beta}
+	      \end{gather*}
+	\item \emph{de Morgan法则}
+	      \begin{gather*}
+		      \left(\bigcap\nolimits_{\alpha}A_{\alpha}\right)^{c}=\bigcup\nolimits_{\alpha}A_{\alpha}^{c} \\
+		      \left(\bigcup\nolimits_{\alpha}A_{\alpha}\right)^{c}=\bigcap\nolimits_{\alpha}A_{\alpha}^{c}
+	      \end{gather*}
+\end{enumerate}
+其中\((\alpha,\beta)\)遍历整个\(\mathsf{A}\times\mathsf{B}\)。
 \begin{newproof}
 	不妨令\(\mathsf{A}\)与\(\mathsf{B}\)中的元素个数分别为\(n_{a}\)与\(n_{b}\)，
 	且\(n_{a},n_{b}\in\mathbb{N}\)；此外，为简化符号，令
 	\(\mathsf{A}_{n}:=\{\alpha_{1},\dots,\alpha_{n}\}\)且
 	\(\mathsf{B}_{n}:=\{\beta_{1},\dots,\beta_{n}\}\)：
-	\begin{enumerate}[label=(\alph{*})]
+	\begin{enumerate}[label=(\roman*)]
 		\item \emph{结合律}：
 		      \begin{itemize}
 			      \item 先证交集：对\(n_{a}\)进行归纳，
@@ -385,7 +414,7 @@
 				            \left(\bigcup\nolimits_{\alpha\in\mathsf{A}}A_{\alpha}\right)\cap\left(\bigcup\nolimits_{\beta\in\mathsf{B}}B_{\beta}\right)=\bigcup\nolimits_{(\alpha,\beta)\in\mathsf{A}\times\mathsf{B}}A_{\alpha}\cap B_{\beta} \label{eq:1-18}
 			            \end{align}
 		      \end{itemize}
-		\item \emph{德摩根法则(de Morgan's laws)}：
+		\item \emph{de Morgan法则}：
 		      \begin{itemize}
 			      \item 先证交集：对\(n_{a}\)归纳，
 			            \begin{itemize}
@@ -397,8 +426,8 @@
 				                  \begin{align*}
 					                  \left(\bigcap\nolimits_{\alpha\in\mathsf{A}_{n}}A_{\alpha}\right)^{c}=\bigcup\nolimits_{\alpha\in\mathsf{A}_{n}}A_{\alpha}^{c}
 				                  \end{align*}
-				                  则当\(n_{a}=n+1\)时，有\sidenote[][-30ex]{此处需用到两
-					                  个集合的德摩根法则：
+				                  则当\(n_{a}=n+1\)时，有\sidenote[][0ex]{此处需用到两
+					                  个集合的de Morgan法则：
 					                  \begin{proof}
 						                  若\(A\subseteq X\)且\(B\subseteq X\)，
 						                  则由定义，
@@ -438,7 +467,10 @@
 \end{newproof}
 
 \problem{1-2-4}{笛卡尔积一般无交换律}
-
+令\(X\)与\(Y\)为非空集合，求证：
+\[
+	X\times Y=Y\times X\iff X=Y
+\]
 \begin{newproof}
 	分两部分：
 	\begin{itemize}
@@ -465,10 +497,18 @@
 \end{newproof}
 
 \problem{1-2-5}{补集性质}
-
+令\(A\)与\(B\)为集合\(X\)的子集，求如下集合：
+\begin{enumerate}[label=(\alph*)]
+	\item \(\left(A^{c}\right)^{c}\)
+	\item \(A\cap A^{c}\)
+	\item \(A\cup A^{c}\)
+	\item \((A^{c}\cup B)\cap(A\cap B^{c})\)
+	\item \((A^{c}\cup B)\cup(A\cap B^{c})\)
+	\item \((A^{c}\cup B^{c})\cap(A\cup B)\)
+	\item \((A^{c}\cup B^{c})\cap(A\cap B)\)
+\end{enumerate}
 \begin{newproof}
-	\(\)
-	\begin{enumerate}[label=(\alph{*})]
+	\begin{enumerate}[label=(\alph*)]
 		\item 由定义：
 		      \begin{align*}
 			        & (A^{c})^{c}                                       \\
@@ -488,7 +528,7 @@
 			      = & \{x\in X;x\in A\land x\notin A\}          \\
 			      = & \emptyset
 		      \end{align*}
-		\item 由德摩根法则\eqref{eq:1-19}：
+		\item 由de Morgan法则\eqref{eq:1-19}：
 		      \begin{align*}
 			        & A\cup A^{c}                \\
 			      = & (A^{c}\cap(A^{c})^{c})^{c} \\
@@ -497,13 +537,13 @@
 			      = & \emptyset^{c}              \\
 			      = & X
 		      \end{align*}
-		\item 由德摩根法则\eqref{eq:1-19}：
+		\item 由de Morgan法则\eqref{eq:1-19}：
 		      \begin{align*}
 			        & (A^{c}\cup B)\cap(A\cap B^{c})     \\
 			      = & (A\cap B^{c})^{c}\cap(A\cap B^{c}) \\
 			      = & \emptyset
 		      \end{align*}
-		\item 由德摩根法则\eqref{eq:1-19}：
+		\item 由de Morgan法则\eqref{eq:1-19}：
 		      \begin{align*}
 			        & (A^{c}\cup B)\cup(A\cap B^{c})     \\
 			      = & (A\cap B^{c})^{c}\cup(A\cap B^{c}) \\
@@ -516,7 +556,7 @@
 			      = & (A^{c}\cap B)\cup(B^{c}\cap A)                                   \\
 			      = & (B\setminus A)\cup(A\setminus B)
 		      \end{align*}
-		\item 由德摩根法则\eqref{eq:1-19}：
+		\item 由de Morgan法则\eqref{eq:1-19}：
 		      \begin{align*}
 			        & (A^{c}\cup B^{c})\cap(A\cap B) \\
 			      = & (A\cap B)^{c}\cap(A\cap B)     \\
@@ -526,7 +566,10 @@
 \end{newproof}
 
 \problem{1-2-6}{集合族性质}
-
+令\(X\)为集合，求证：
+\[
+	\bigcup\nolimits_{A\in\mathcal{P}(X)}A=X,\quad\bigcap\nolimits_{A\in\mathcal{P}(X)}A=\emptyset
+\]
 \begin{newproof}
 	由定义：
 	\begin{itemize}
@@ -534,29 +577,29 @@
 		      \begin{itemize}
 			      \item \(\subseteq\)：由定义，
 			            \begin{align*}
-				                     & \forall x\in\bigcup_{A\in\mathcal{P}(X)}A \\
-				            \implies & \exists A_{x}\subseteq X:x\in A_{x}       \\
+				                     & \forall x\in\bigcup\nolimits_{A\in\mathcal{P}(X)}A \\
+				            \implies & \exists A_{x}\subseteq X:x\in A_{x}                \\
 				            \implies & x\in X
 			            \end{align*}
 			            则
 			            \begin{align*}
-				            \bigcup_{A\in\mathcal{P}(X)}A\subseteq X
+				            \bigcup\nolimits_{A\in\mathcal{P}(X)}A\subseteq X
 			            \end{align*}
 			      \item \(\supseteq\)：\(\forall x\in X\)，构造\(A_{x}:=\{x\}\)，
 			            则由定义，
 			            \begin{align*}
-				                     & A_{x}\subseteq X                  \\
-				            \implies & A_{x}\in\mathcal{P}(X)            \\
-				            \implies & x\in\bigcup_{A\in\mathcal{P}(X)}A
+				                     & A_{x}\subseteq X                           \\
+				            \implies & A_{x}\in\mathcal{P}(X)                     \\
+				            \implies & x\in\bigcup\nolimits_{A\in\mathcal{P}(X)}A
 			            \end{align*}
 			            则
 			            \begin{align*}
-				            X\subseteq\bigcup_{A\in\mathcal{P}(X)}A
+				            X\subseteq\bigcup\nolimits_{A\in\mathcal{P}(X)}A
 			            \end{align*}
 		      \end{itemize}
 		      故
 		      \begin{align}
-			      \bigcup_{A\in\mathcal{P}(X)}A=X \label{eq:1-21}
+			      \bigcup\nolimits_{A\in\mathcal{P}(X)}A=X \label{eq:1-21}
 		      \end{align}
 		\item 再证\(\bigcap\nolimits_{A\in\mathcal{P}(X)}A=\emptyset\)：假设
 		      \(\exists x\in\bigcap\nolimits_{A\in\mathcal{P}(X)}A\)，则
@@ -570,10 +613,17 @@
 \end{newproof}
 
 \problem{1-2-7}{子集叉积性质}
-
+令\(X\)与\(A\)为集合\(U\)的子集，且\(Y\)与\(B\)为集合\(V\)的子集，求证如下结论：
+\begin{enumerate}[label=(\alph*)]
+	\item 若\(A\times B\neq\emptyset\)，则\(A\times B\subseteq X\times
+	      Y\iff(A\subseteq X)\land(B\subseteq Y)\)；
+	\item \((X\times Y)\cup(A\times Y)=(X\cup A)\times Y\)；
+	\item \((X\times Y)\cap(A\times B)=(X\cap A)\times(Y\cap B)\)；
+	\item \((X\times Y)\setminus(A\times B)=((X\setminus B)\times
+	      Y)\cup(X\times(Y\setminus B))\)。
+\end{enumerate}
 \begin{newproof}
-	\(\)
-	\begin{enumerate}[label=(\alph{*})]
+	\begin{enumerate}[label=(\alph*)]
 		\item 由已知，\(A\times B\neq\emptyset\Rightarrow A\neq\emptyset\land
 		      B\neq\emptyset\)，
 		      \begin{itemize}
@@ -643,13 +693,20 @@
 \end{newproof}
 
 \problem{1-2-8}{集合族叉积性质}
-
+令\(\{A_{\alpha};\alpha\in\mathsf{A}\}\)与\(\{B_{\beta};\beta\in\mathsf{B}\}\)为
+集合的\emph{子集族}，求证如下结论：
+\begin{enumerate}[label=(\alph*)]
+	\item \(\left(\bigcap\nolimits_{\alpha}A_{\alpha}\right)\times\left(\bigcap\nolimits_{\beta}B_{\beta}\right)
+	      =\bigcap\nolimits_{(\alpha,\beta)}A_{\alpha}\times B_{\beta}\)；
+	\item \(\left(\bigcup\nolimits_{\alpha}A_{\alpha}\right)\times\left(\bigcup\nolimits_{\beta}B_{\beta}\right)
+	      =\bigcup\nolimits_{(\alpha,\beta)}A_{\alpha}\times B_{\beta}\)。
+\end{enumerate}
 \begin{newproof}
 	不妨令\(\mathsf{A}\)与\(\mathsf{B}\)中的元素个数分别为\(n_{a}\)与\(n_{b}\)，
 	且\(n_{a},n_{b}\in\mathbb{N}\)；此外，为简化符号，令
 	\(\mathsf{A}_{n}:=\{\alpha_{1},\dots,\alpha_{n}\}\)且
 	\(\mathsf{B}_{n}:=\{\beta_{1},\dots,\beta_{n}\}\)：
-	\begin{enumerate}[label=(\alph{*})]
+	\begin{enumerate}[label=(\alph*)]
 		\item 对\(n_{a}\)归纳：
 		      \begin{itemize}
 			      \item 当\(n_{a}=1\)时，对\(n_{b}\)归纳：

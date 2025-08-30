@@ -2,18 +2,18 @@
 \usepackage{ctex}
 
 \setCJKmainfont{Noto Serif CJK SC}[%
-    BoldFont = Noto Serif CJK SC Black,
-    ItalicFont = Noto Serif CJK SC Bold,
-    % ItalicFont = LXGW WenKai,
-    % BoldItalicFont = LXGW WenKai Bold,
+	BoldFont = Noto Serif CJK SC Black,
+	ItalicFont = Noto Serif CJK SC Bold,
+	% ItalicFont = LXGW WenKai,
+	% BoldItalicFont = LXGW WenKai Bold,
 ]%
 \setCJKsansfont{Noto Sans CJK SC}[%
-    BoldFont = Noto Sans CJK SC Black,
-    ItalicFont = Noto Sans CJK SC Medium, 
+	BoldFont = Noto Sans CJK SC Black,
+	ItalicFont = Noto Sans CJK SC Medium,
 ]%
 \setCJKmonofont{Noto Sans Mono CJK SC}[%
-    BoldFont = Noto Sans Mono CJK SC Black,
-    % ItalicFont = LXGW WenKai Mono,
+	BoldFont = Noto Sans Mono CJK SC Black,
+	% ItalicFont = LXGW WenKai Mono,
 ]%
 
 \usepackage{amsthm}
@@ -23,16 +23,20 @@
 \setstretch{1.25}
 
 \newenvironment{newproof}{
-    \begin{proof}
-        \setstretch{1.25}
-}{
-    \end{proof}
+	\begin{proof}
+		\setstretch{1.25}
+		}{
+	\end{proof}
 }
 
 \AtBeginDocument{
-    \renewcommand{\contentsname}{目次}
+	\renewcommand{\contentsname}{目次}
 }
-\newcommand{\problem}[2]{\subsection{#2}\label{prob:#1}}
+\newcommand{\problem}[2]{
+	\subsection{#2}
+	\label{prob:#1}
+	\setstretch{1.25}
+}
 \renewcommand{\thesubsection}{习题\arabic{*}.}
 \setcounter{margintocdepth}{\sectiontocdepth}
 \setcounter{tocdepth}{\sectiontocdepth}
