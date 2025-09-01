@@ -317,12 +317,75 @@
 \problem{1-3-4}{单射函数的性质}
 令\(f:X\to Y\)为函数，求证下列结论等价：
 \begin{enumerate}[label=(\alph*)]
-	\item \(f\)为单射；
-	\item \(f^{-1}\left(f(A)\right)=A,\quad A\subseteq X\)；
-	\item \(f(A\cap B)=f(A)\cap f(B),\quad A,B\subseteq X\)。
+	\item \label{itm:1-3-4-1}\(f\)为单射；
+	\item \label{itm:1-3-4-2}\(f^{-1}\left(f(A)\right)=A,\quad A\subseteq X\)；
+	\item \label{itm:1-3-4-3}\(f(A\cap B)=f(A)\cap f(B),\quad A,B\subseteq X\)。
 \end{enumerate}
 \begin{newproof}
-
+	\begin{itemize}
+		\item \(\text{\ref{itm:1-3-4-1}}\implies\text{\ref{itm:1-3-4-2}}\)：
+		      \begin{itemize}
+			      \item \(\subseteq\)：由定义，\(\forall x\in
+			            f^{-1}\left(f(A)\right)\)，有
+			            \begin{align*}
+				                                           & f(x)\in f(A)             \\
+				            \implies                       & \exists a\in A:f(x)=f(a) \\
+				            \overset{f\text{单射}}{\implies} & x=a                      \\
+				            \implies                       & x\in A
+			            \end{align*}
+			            则\(f^{-1}\left(f(A)\right)\subseteq A\)；
+			      \item \(\supseteq\)：由定义，\(\forall x\in A\)，有
+			            \begin{align*}
+				                     & f(x)\in f(A)                \\
+				            \implies & x\in\{x\in X;f(x)\in f(A)\} \\
+				            \implies & x\in f^{-1}(f(A))
+			            \end{align*}
+			            则\(A\subseteq f^{-1}\left(f(A)\right)\)；
+		      \end{itemize}
+		      故\(f^{-1}\left(f(A)\right)=A,\;A\subseteq X\)。
+		\item \(\text{\ref{itm:1-3-4-2}}\implies\text{\ref{itm:1-3-4-3}}\)：
+		      \begin{itemize}
+			      \item \(\subseteq\)：由定义，\(\forall y\in f(A\cap B)\)，
+			            \begin{align*}
+				                     & \exists x\in A\cap B:f(x)=y    \\
+				            \implies & x\in A\land x\in B             \\
+				            \implies & f(x)\in f(A)\land f(x)\in f(B) \\
+				            \implies & y\in f(A)\land y\in f(B)       \\
+				            \implies & y\in f(A)\cap f(B)
+			            \end{align*}
+			            则\(f(A\cap B)\subseteq f(A)\cap f(B)\)；
+			      \item \(\supseteq\)：由定义，\(\forall y\in f(A)\cap f(B)\)，
+			            \begin{align*}
+				                     & y\in f(A)\land y\in f(B)                        \\
+				            \implies & \exists a\in A:f(a)=y\land\exists b\in B:f(b)=y \\
+				            \implies & f(a)=f(b)=y
+			            \end{align*}
+			            构造单元素集合\(A^{*}=\{a\}\subseteq X\)，由已知，有
+			            \begin{align*}
+				                     & \{a\}            \\
+				            =        & f^{-1}(f(\{a\})) \\
+				            =        & f^{-1}(\{f(a)\}) \\
+				            =        & f^{-1}(\{f(b)\}) \\
+				            =        & \{f^{-1}(f(b))\} \\
+				            =        & \{b\}            \\
+				            \implies & a=b\in A\cap B   \\
+				            \implies & y\in f(A\cap B)
+			            \end{align*}
+			            则\(f(A)\cap f(B)\subseteq f(A\cap B)\)；
+		      \end{itemize}
+		      故\(f(A\cap B)=f(A)\cap f(B),\;A,B\subseteq X\)。
+		\item \(\text{\ref{itm:1-3-4-3}}\implies\text{\ref{itm:1-3-4-1}}\)：由已
+		      知，\(\forall a,b\in X\)，构造单元素集合\(A=\{a\}\)、单元素集合
+		      \(B=\{b\}\)，则
+		      \begin{align*}
+			               & f(a)=f(b)                                                  \\
+			      \implies & f(A)=f(\{a\})=\{f(a)\}=\{f(b)\}=f(\{b\})=f(B)\neq\emptyset \\
+			      \implies & f(A\cap B)=f(A)\cap f(B)=f(A)=f(B)\neq\emptyset            \\
+			      \implies & A\cap B=\{a\}\cap\{b\}\neq\emptyset                        \\
+			      \implies & a=b
+		      \end{align*}
+		      故\(f\)为单射。
+	\end{itemize}
 \end{newproof}
 
 \problem{1-3-5}{投影的纤维}
