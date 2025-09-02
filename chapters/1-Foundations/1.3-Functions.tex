@@ -399,13 +399,14 @@
 	\end{align*}
 \end{newproof}
 
-\problem{1-3-6}{}
+\problem{1-3-6}{一个特殊函数的双射证明}
 求证：对任意非空集合\(X\)，函数
 \[
 	\mathcal{P}(X)\to\{0,1\}^{X},\quad A\mapsto\chi_{A}
 \]
 为双射。
 \begin{newproof}
+	这是一个从\emph{集合}到其\emph{指示函数}的映射。
 	\begin{itemize}
 		\item 先证单射：\(\forall A_{a},A_{b}\in\mathcal{P}(X)\)，
 		      \begin{align*}
@@ -435,14 +436,28 @@
 \end{newproof}
 
 \problem{1-3-7}{}
-令\(f:X\to Y\)为函数，且\(i:A\to X\)为子集\(A\subseteq X\)在\(X\)中的内蕴，求证
-如下结论：
+令\(f:X\to Y\)为函数，且\(i:A\to X\)为子集\(A\subseteq X\)在\(X\)中的包含映射，
+求证如下结论：
 \begin{enumerate}[label=(\alph*)]
 	\item \(f|A=f\circ i\)；
 	\item \(\left(f|A\right)^{-1}(B)=A\cap f^{-1}(B), B\subseteq Y\)。
 \end{enumerate}
 \begin{newproof}
-
+	\begin{enumerate}[label=(\alph*)]
+		\item 由包含映射定义，\(\forall x\in A\)，有
+		      \begin{align*}
+			      f(i(x))=f(x)
+		      \end{align*}
+		      故\(f|A=f\circ i\)；
+		\item 由定义，\(\forall x\in(f|A)^{-1}(B)\)，有
+		      \begin{align*}
+			           & \exists y\in B\subseteq Y:(f|A)^{-1}(y)=x \\
+			      \iff & x\in A\land f(x)=y\in B                   \\
+			      \iff & x\in A\land x\in f^{-1}(B)                \\
+			      \iff & x\in A\cap f^{-1}(B)
+		      \end{align*}
+		      故\((f|A)^{-1}(B)=A\cap f^{-1}(B)\)。
+	\end{enumerate}
 \end{newproof}
 
 \end{document}
