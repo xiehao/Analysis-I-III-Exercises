@@ -402,11 +402,36 @@
 \problem{1-3-6}{}
 求证：对任意非空集合\(X\)，函数
 \[
-	\mathscr{P}(X)\to\{0,1\}^{X},\quad A\mapsto \chi_{A}
+	\mathcal{P}(X)\to\{0,1\}^{X},\quad A\mapsto\chi_{A}
 \]
-为单射。
+为双射。
 \begin{newproof}
-
+	\begin{itemize}
+		\item 先证单射：\(\forall A_{a},A_{b}\in\mathcal{P}(X)\)，
+		      \begin{align*}
+			               & \chi_{A_{a}}=\chi_{A_{b}}                       \\
+			      \implies & \forall x\in X: \chi_{A_{a}}(x)=\chi_{A_{b}}(x) \\
+			      \implies & x\in A_{a}                                      \\
+			      \iff     & \chi_{A_{a}}(x)=1=\chi_{A_{b}}(x)               \\
+			      \iff     & x\in A_{b}                                      \\
+			      \implies & A_{a}=A_{b}
+		      \end{align*}
+		      则单射成立；
+		\item 再证满射：\(\forall \chi\in\{0,1\}^{X}\)，构造如下集合：
+		      \begin{align*}
+			      A_{\chi}:=\{x\in X;\chi(x)=1\}
+		      \end{align*}
+		      则\(\forall x\in X\)，显然有
+		      \begin{align*}
+			      \chi(x)=
+			      \begin{cases}
+				      1, & x\in A_{\chi}    \\
+				      0, & x\notin A_{\chi}
+			      \end{cases}
+		      \end{align*}
+		      则满射成立；
+	\end{itemize}
+	综上，双射成立。
 \end{newproof}
 
 \problem{1-3-7}{}
