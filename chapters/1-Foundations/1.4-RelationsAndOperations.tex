@@ -1,0 +1,61 @@
+\documentclass[../../main.tex]{subfiles}
+
+\begin{document}
+
+\section{关系与运算}
+\label{sec:relations-and-operations}
+
+\problem{1-4-1}{商集上的万有性质}
+令\(\sim\)与\(\dot{\sim}\)分别为集合\(X\)与\(Y\)上的等价关系。假设函数\(f\in
+Y^{X}\)满足：当\(x\sim y\)时，对所有\(x,y\in X\)均有\(f(x)\dot{\sim}f(y)\)。证明
+存在唯一函数\(f_{*}\)使得下图的运算关系满足交换律。
+\[
+	\begin{tikzcd}
+		X
+		\arrow[r,"f"]
+		\arrow[d,"p_{X}"left]
+		& Y
+		\arrow[d,"p_{Y}"] \\
+		X/{\sim}
+		\arrow[r,"f_{*}"below]
+		& Y/{\dot{\sim}}
+	\end{tikzcd}
+\]
+\begin{newproof}
+	\begin{itemize}
+		\item \emph{存在性}：按如下方式定义函数
+		      \begin{align*}
+			      f_{*}:X/{\sim}\to Y/\dot{\sim},\;[x]\mapsto[f(x)]
+		      \end{align*}
+		      则\(\forall x_{a},x_{b}\in X\)，由已知，
+		      \begin{align*}
+			               & [x_{a}]=[x_{b}]               \\
+			      \implies & x_{a}\sim x_{b}               \\
+			      \implies & f(x_{a})\dot{\sim}f(x_{b})    \\
+			      \implies & [f(x_{a})]=[f(x_{b})]         \\
+			      \implies & f_{*}([x_{a}])=f_{*}([x_{b}])
+		      \end{align*}
+		      即函数\(f_{*}\)存在；
+		\item \emph{交换性}：由定义，\(\forall x\in X\)，
+		      \begin{align*}
+			      \begin{cases}
+				      p_{Y}(f(x))=[f(x)] \\
+				      f_{*}(p_{X}(x))=f_{*}([x])=[f(x)]
+			      \end{cases}
+		      \end{align*}
+		      即\(p_{Y}\circ f=f_{*}\circ p_{X}\)；
+		\item \emph{唯一性}：假设另有函数\(g\)亦满足条件（交换性），则
+		      \sidenote{由商函数定义，\(p_{X}\)为满射，即\(\exists x\in
+		      X:p_{X}(x)=[x]\)。}\(\forall[x]\in X/\sim\)，
+		      \begin{align*}
+			        & g([x])      \\
+			      = & g(p_{X}(x)) \\
+			      = & p_{Y}(f(x)) \\
+			      = & [f(x)]
+		      \end{align*}
+              即\(g\equiv f_{*}\)；
+	\end{itemize}
+    故存在唯一\(f_{*}\)满足交换性。
+\end{newproof}
+
+\end{document}
