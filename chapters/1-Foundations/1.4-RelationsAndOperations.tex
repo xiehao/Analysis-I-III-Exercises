@@ -53,9 +53,33 @@ Y^{X}\)满足：当\(x\sim y\)时，对所有\(x,y\in X\)均有\(f(x)\dot{\sim}f
 			      = & p_{Y}(f(x)) \\
 			      = & [f(x)]
 		      \end{align*}
-              即\(g\equiv f_{*}\)；
+		      即\(g\equiv f_{*}\)；
 	\end{itemize}
-    故存在唯一\(f_{*}\)满足交换性。
+	故存在唯一\(f_{*}\)满足交换性。
+\end{newproof}
+
+\problem{1-4-2}{偏序集与有界函数}
+若集合\(X\)至少有两个元素，且\(\mathcal{X}:=\mathcal{P}\setminus\{X\}\)带有包含
+序，求证：恒等函数\(\mathcal{X}\to\mathcal{X},\;A\mapsto A\)在有界集上有界，但其
+本身无界。
+\begin{newproof}
+	令该恒等函数为\(\text{id}\)，则
+	\begin{itemize}
+		\item 令\(S\subseteq A\)为有界集，则由定义，\((\text{id}|S)(S)=S\)有界，
+		      故\(\text{id}\)在有界集\(S\)上有界；
+		\item 假设\(\text{id}\)本身有界，即\(\mathcal{X}\)有界，则
+		      \begin{itemize}
+			      \item 一方面，\(\forall A\in\mathcal{X}:\emptyset\subseteq A\)
+			            且\(\emptyset\in\mathcal{X}\)，即\(\mathcal{X}\)有下界
+			            \(\emptyset\)；
+			      \item 另一方面，\(\forall x\in X\)，定义集合\(A_{x}:=\{x\}\)，
+			            则\(A_{x}\in\mathcal{X}\)，且显然有
+			            \(\sup(\mathcal{X})=\bigcup\nolimits_{x\in X}A_{x}=X\)，
+			            即\(\mathcal{X}\)有上界\(X\)；
+		      \end{itemize}
+              但\(X\notin\mathcal{X}\)，矛盾。
+	\end{itemize}
+    故\(\text{id}\)在有界集上有界，但其本身有下界但无上界，即无界。
 \end{newproof}
 
 \end{document}
