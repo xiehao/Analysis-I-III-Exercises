@@ -59,9 +59,9 @@ Y^{X}\)满足：当\(x\sim y\)时，对所有\(x,y\in X\)均有\(f(x)\dot{\sim}f
 \end{newproof}
 
 \problem{1-4-2}{偏序集与有界函数}
-若集合\(X\)至少有两个元素，且\(\mathcal{X}:=\mathcal{P}\setminus\{X\}\)带有包含
-序，求证：恒等函数\(\mathcal{X}\to\mathcal{X},\;A\mapsto A\)在有界集上有界，但其
-本身无界。
+若集合\(X\)至少有两个元素，且\(\mathcal{X}:=\mathcal{P}(X)\setminus\{X\}\)带有包
+含序，求证：恒等函数\(\mathcal{X}\to\mathcal{X},\;A\mapsto A\)在有界集上有界，但
+其本身无界。
 \begin{newproof}
 	令该恒等函数为\(\text{id}\)，则
 	\begin{itemize}
@@ -83,9 +83,9 @@ Y^{X}\)满足：当\(x\sim y\)时，对所有\(x,y\in X\)均有\(f(x)\dot{\sim}f
 \end{newproof}
 
 \problem{1-4-3}{复合运算的不可交换性}
-求证：一般地，复合运算\(\circ\)在\(Funct(X,X)\)上不可交换。
+求证：一般地，复合运算\(\circ\)在\(\text{Funct}(X,X)\)上不可交换。
 \begin{newproof}
-	令集合\(X=\{a,b\}\)，函数\(f,g\in Funct(X,X)\)，且
+	令集合\(X=\{a,b\}\)，函数\(f,g\in\text{Funct}(X,X)\)，且
 	\begin{align*}
 		\begin{cases}
 			f(a)=f(b)=a \\
@@ -100,6 +100,51 @@ Y^{X}\)满足：当\(x\sim y\)时，对所有\(x,y\in X\)均有\(f(x)\dot{\sim}f
 		\end{cases}
 	\end{align*}
 	于是\(g\circ f\neq f\circ g\)。
+\end{newproof}
+
+\problem{1-4-4}{反交换运算的不可交换性}
+集合\(X\)上的运算\(\circledast\)若满足如下条件则称其为\emph{反交换的}：
+\begin{enumerate}[label=(\roman*)]
+	\item 存在一个右单位元\(r:=r_{X}\)，即\(\exists r\in X:x\circledast
+	      r=x,\;x\in X\)；
+	\item \(\forall x,y\in X\)，\(x\circledast y=r\iff(x\circledast
+	      y)\circledast(y\circledast x)=r\iff x=y\)。
+\end{enumerate}
+求证：当\(X\)中有不止一个元素时，\(X\)上的反交换运算\(\circledast\)不可交换，且
+无单位元。
+\begin{newproof}
+	\begin{itemize}
+		\item \emph{不可交换性}：假设运算\(\circledast\)在集合\(X\)上可交换，即
+		      \(\forall x,y\in X:x\circledast y=y\circledast x\)，则令\(y=r\neq
+		      x\)，有
+		      \begin{itemize}
+			      \item \(x\circledast r=x\)；
+			      \item \((x=y\iff x\circledast y=r)\implies x\circledast x=r\)；
+			      \item \(r\circledast x=x\circledast r\)；
+		      \end{itemize}
+		      于是
+		      \begin{align*}
+			           & (x\circledast r)\circledast(r\circledast x) \\
+			      =    & x\circledast x                              \\
+			      =    & r                                           \\
+			      \iff & x=r
+		      \end{align*}
+		      矛盾；
+		\item \emph{无单位元}：假设有单位元\(e\in X\)，即满足\(\forall x\in
+		      X\)，
+		      \begin{align*}
+			      x\circledast e=e\circledast x=x
+		      \end{align*}
+		      于是
+		      \begin{align*}
+			           & (x\circledast e)\circledast(e\circledast x) \\
+			      =    & x\circledast x                              \\
+			      =    & r                                           \\
+			      \iff & x=e
+		      \end{align*}
+		      即\(X\)中只有一个元素\(e\)，与已知矛盾；
+	\end{itemize}
+	故\(X\)上的反交换运算\(\circledast\)不可交换，且无单位元。
 \end{newproof}
 
 \end{document}
