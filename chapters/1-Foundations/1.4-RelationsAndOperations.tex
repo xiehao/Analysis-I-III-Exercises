@@ -77,9 +77,29 @@ Y^{X}\)满足：当\(x\sim y\)时，对所有\(x,y\in X\)均有\(f(x)\dot{\sim}f
 			            \(\sup(\mathcal{X})=\bigcup\nolimits_{x\in X}A_{x}=X\)，
 			            即\(\mathcal{X}\)有上界\(X\)；
 		      \end{itemize}
-              但\(X\notin\mathcal{X}\)，矛盾。
+		      但\(X\notin\mathcal{X}\)，矛盾。
 	\end{itemize}
-    故\(\text{id}\)在有界集上有界，但其本身有下界但无上界，即无界。
+	故\(\text{id}\)在有界集上有界，但其本身有下界但无上界，即无界。
+\end{newproof}
+
+\problem{1-4-3}{复合运算的不可交换性}
+求证：一般地，复合运算\(\circ\)在\(Funct(X,X)\)上不可交换。
+\begin{newproof}
+	令集合\(X=\{a,b\}\)，函数\(f,g\in Funct(X,X)\)，且
+	\begin{align*}
+		\begin{cases}
+			f(a)=f(b)=a \\
+			g(a)=g(b)=b
+		\end{cases}
+	\end{align*}
+	则
+	\begin{align*}
+		\begin{cases}
+			f(g(a))=f(g(b))=f(b)=a \\
+			g(f(a))=g(f(b))=g(a)=b
+		\end{cases}
+	\end{align*}
+	于是\(g\circ f\neq f\circ g\)。
 \end{newproof}
 
 \end{document}
