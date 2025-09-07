@@ -147,4 +147,78 @@ Y^{X}\)满足：当\(x\sim y\)时，对所有\(x,y\in X\)均有\(f(x)\dot{\sim}f
 	故\(X\)上的反交换运算\(\circledast\)不可交换，且无单位元。
 \end{newproof}
 
+\problem{1-4-5}{}
+令\(\circledast\)与\(\circledcirc\)分别为集合\(X\)与\(Y\)上的反交换运算，且令
+\(f:X\to Y\)满足：
+\begin{align*}
+	f(r_{X})=r_{Y},\quad f(x\circledast y)=f(x)\circledcirc f(y),\quad x,y\in X
+\end{align*}
+求证：
+\begin{enumerate}[label=(\alph*)]
+	\item \(x\sim y:\iff f(x\circledast y)=r_{Y}\)定义了\(X\)上的一个等价关系；
+	\item 函数
+	      \begin{align*}
+		      \tilde{f}:X/{\sim}\to Y,\;[x]\mapsto f(x)
+	      \end{align*}
+	      为良定义且单射。进一步地，若\(f\)为满射，则\(\tilde{f}\)为双射。
+\end{enumerate}
+\begin{newproof}
+	\begin{enumerate}[label=(\alph*)]
+		\item 由等价关系定义：
+		      \begin{itemize}
+			      \item \emph{自反性}：由反交换运算定义与已知条件，\(\forall
+			            x\in X\)，
+			            \begin{align*}
+				              & f(x\circledast x) \\
+				            = & f(r_{X})          \\
+				            = & r_{Y}
+			            \end{align*}
+			            即\(x\sim x\)；
+			      \item \emph{传递性}：由定义，
+			            \begin{align*}
+				            r_{Y}=   & f(x\circledast y)     \\
+				            =        & f(x)\circledcirc f(y) \\
+				            \implies & f(x)=f(y)
+			            \end{align*}
+			            同理，\(f(y\circledast z)=r_{Y}\implies f(y)=f(z)\)；于是，
+			            \begin{align*}
+				              & f(x\circledast z)     \\
+				            = & f(x)\circledcirc f(z) \\
+				            = & f(y)\circledcirc f(y) \\
+				            = & r_{Y}
+			            \end{align*}
+			            即\(x\sim y\land y\sim z\implies x\sim z\)；
+			      \item \emph{对称性}：若\(x\sim y\)，则由定义，
+			            \begin{align*}
+				            r_{Y}=   & f(x\circledast y)     \\
+				            =        & f(x)\circledcirc f(y) \\
+				            \implies & f(x)=f(y)
+			            \end{align*}
+			            则
+			            \begin{align*}
+				              & f(y\circledast x)     \\
+				            = & f(y)\circledcirc f(x) \\
+				            = & f(x)\circledcirc f(x) \\
+				            = & r_{Y}
+			            \end{align*}
+			            即\(x\sim y\implies y\sim x\)；
+		      \end{itemize}
+		      故上述等价关系成立。
+		\item \begin{itemize}
+			      \item 由\(\tilde{f}\)定义，\(\forall x_{a},x_{b}\in X\)，
+			            \begin{align*}
+				                 & [x_{a}]=[x_{b}]                 \\
+				            \iff & x_{a}\sim x_{b}                 \\
+				            \iff & f(x_{a}\circledast x_{b})=r_{Y} \\
+				            \iff & f(x_{a})=f(x_{b})
+			            \end{align*}
+			            即\(\tilde{f}([x_{a}])=\tilde{f}([x_{b}])\)，即良定义且
+			            单射；
+			      \item 若\(f\)为满射，则\(\forall y\in Y\)，\(\exists x\in
+			            X:f(x)=y\)，于是\(\tilde{f}([x])=f(x)=y\)，即
+			            \(\tilde{f}\)为满射；综上，\(\tilde{f}\)为双射。
+		      \end{itemize}
+	\end{enumerate}
+\end{newproof}
+
 \end{document}
